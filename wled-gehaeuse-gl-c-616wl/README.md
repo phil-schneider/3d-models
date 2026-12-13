@@ -1,0 +1,96 @@
+# Außengehäuse für WLED-Controller GLEDOPTO GL-C-616WL
+
+Feuchtigkeitsgeschütztes Gehäuse für den LED-Controller **GLEDOPTO Elite 2D-EXMU (GL-C-616WL)**
+zur Montage im Außenbereich an einer Holzwand. Das Gehäuse hängt **hochkant**: Stromseite oben,
+LED-Ausgänge unten. Es wird mit einer einzigen, von außen unsichtbaren Schraube an der Wand
+befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichtet.
+
+![Gesamtansicht](bilder/vorschau.png)
+
+**Interaktive 3D-Ansicht:** https://claude.ai/artifact/4iB4FQ5JqtyUw9cRmHb3H1
+
+## Eckdaten
+
+| | |
+|---|---|
+| Außenmaße | ca. 173,5 × 60 × 39 mm (+ Deckel 4,5 mm) |
+| Controller | 127,5 × 50 × 23 mm über alles (nachgemessen, inkl. Befestigungsohren) |
+| Spiel | 2 mm je Seite quer, 25 mm Raum an der Eingangsseite für starre Stecker, 15 mm an der LED-Seite |
+| Wandstärke | 3 mm, an den Tüllen auf 2,5 mm ausgedünnt |
+| Halterung Controller | lose, nur durch zwei Rippen im Deckel gehalten (0,5 mm Luft), nicht verschraubt |
+| Deckel | 4 × M3 in den Innenecken, Tropfkante, umlaufende Feder auf Dichtung |
+
+## Teile (Ordner `stl/`)
+
+| Datei | Material | Anzahl | Hinweis |
+|---|---|---|---|
+| `unterteil.stl` | PETG, weiß | 1 | Rückwand liegt auf dem Druckbett |
+| `deckel.stl` | PETG, weiß | 1 | für den Druck umgedreht (Außenseite unten) |
+| `deckel_einlage_schwarz.stl` | PETG, schwarz | 1 | 0,6 mm Einlage (Haus + „9A“) für den Deckel, siehe unten |
+| `dichtung_tpu.stl` | TPU | 1 | optional, Alternative: 2-mm-Silikonrundschnur |
+
+![Deckel mit Haus und 9A](bilder/deckel_9a_vorschau.png)
+
+## Druckhinweise (Bambu Lab P2S)
+
+- **Material:** PETG für Unterteil und Deckel (UV- und witterungsbeständiger als PLA), TPU für die Dichtung.
+- **Ohne Stützen druckbar:** Die Schraubdome für die Deckelschrauben hängen oben in den Ecken und haben eine 45°-Stütze angeformt.
+- **Deckel zweifarbig:** `deckel.stl` und `deckel_einlage_schwarz.stl` gemeinsam als ein Objekt mit zwei Teilen in Bambu Studio laden
+  (beim Import „als ein Objekt laden“ bestätigen) und der Einlage schwarzes Filament zuweisen. Die Einlage liegt beim Druck
+  ganz unten (Sichtseite). Mit AMS automatisch, ohne AMS per Filamentwechsel nach den ersten 0,6 mm.
+- **Wände:** mindestens 4 Wandlinien empfohlen, damit die Außenwand dicht ist.
+- **Ausbrechöffnungen:** Die geschlossenen Löcher (Ethernet, LED 2) sind mit dünner Haut (0,8 mm) gedruckt und lassen sich bei Bedarf
+  mit einem Schraubendreher ausbrechen. Die Haut nicht durch zu hohe Flussrate oder „Lücken füllen“ verstärken.
+
+## Zukaufteile
+
+| Teil | Anzahl | Hinweis |
+|---|---|---|
+| Membrantülle 16 mm (A 14, B 16, C 21, D 2,5 mm) | 2 | Stromseite: Durchgang Hohlstecker/USB-C/Kabel, Ethernet (Ausbruch) |
+| Membrantülle 12 mm (A 10, B 12, C 17, D 2,5 mm) | 2 | LED-Seite: LED 1 (offen), LED 2 (Ausbruch) |
+| Schraube M3 × 10, gewindeformend in Kunststoff | 4 | Deckel; Vorbohrung 2,6 mm |
+| Holzschraube 4 mm, Senkkopf | 1 | Wandbefestigung, Länge je nach Wand |
+| Silikon-Rundschnur 2 mm, massiv (ca. 1 m) | 1 | nur falls die TPU-Dichtung nicht gedruckt wird |
+
+## Anschlüsse und Durchführungen
+
+| Seite (hochkant) | Öffnung | Tülle | Zustand |
+|---|---|---|---|
+| oben (Strom) | Durchgang Hohlstecker / USB-C / Kabel | 16 mm | offen |
+| oben (Strom) | Ethernet (RJ45) | 16 mm | Ausbrechöffnung |
+| unten (LED) | LED 1 (IO16) | 12 mm | offen |
+| unten (LED) | LED 2 (IO2) | 12 mm | Ausbrechöffnung |
+
+Die Lage der Löcher stammt aus der Herstellerzeichnung und einem Foto der Eingangsseite
+(Abgleich: `bilder/abgleich_eingang.png`).
+
+## Montage
+
+1. Benötigte Ausbrechöffnungen vorsichtig ausbrechen und entgraten.
+2. Membrantüllen in die offenen und ausgebrochenen Löcher einsetzen. Nicht benötigte Ausbrechöffnungen bleiben geschlossen.
+3. Unterteil hochkant an die Holzwand halten (Stromseite oben) und mit der Holzschraube durch das
+   Senkloch in der Mitte des Bodens festschrauben. Die Schraube liegt später unter dem Controller.
+4. Kabel durch die Membrantüllen führen (Membran mit einem Cuttermesser kreuzweise oder mittig anstechen,
+   dann sitzt sie straff um das Kabel) und am Controller anschließen.
+5. Controller einlegen, die Klemmen zeigen zur Deckelseite.
+6. TPU-Dichtung bzw. Silikonschnur in die Nut des Unterteils legen.
+7. Deckel aufsetzen und mit 4 × M3 × 10 verschrauben. Die Rippen im Deckel halten den Controller.
+
+**Hinweis:** Bei hochkantiger Montage zeigen die Tüllen der Stromseite nach oben. An einer
+regenexponierten Stelle die Tüllen gut abdichten oder eine kleine Regenhaube vorsehen.
+
+## Anpassen (OpenSCAD)
+
+`wled_gehaeuse.scad` ist vollständig parametrisch (OpenSCAD 2021 oder neuer). Teil über die
+Variable `part` wählen und als STL exportieren, z. B.:
+
+```sh
+openscad -D 'part="box"'    -o stl/unterteil.stl              wled_gehaeuse.scad
+openscad -D 'part="lid"'    -o stl/deckel.stl                 wled_gehaeuse.scad
+openscad -D 'part="inlay"'  -o stl/deckel_einlage_schwarz.stl wled_gehaeuse.scad
+openscad -D 'part="gasket"' -o stl/dichtung_tpu.stl           wled_gehaeuse.scad
+```
+
+Wichtige Parameter: `ctrl_l/ctrl_w/ctrl_h` (Controllermaße), `ctrl_clr` (Spiel), `gap_in`/`gap_end`
+(Raum an den Stirnseiten), `ports_left`/`ports_right` (Lage, Größe und offen/Ausbruch der Löcher),
+`lid_motif` (`"house9a"`, `"house"`, `"text"`, `"none"`) sowie die Lage von Haus, „9“ und „A“.
