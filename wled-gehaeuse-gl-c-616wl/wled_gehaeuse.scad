@@ -103,8 +103,8 @@ ports_left = [
 ];
 ports_right = [
   // Zeichnung: LED 1 (V+/IO16/GND) 7–17 mm ab oben -> y≈43, LED 2 (V+/IO2/GND) 22–31 mm -> y≈28
-  ["LED 1 (IO16)",   44.5, 18, 12, true ],
-  ["LED 2 (IO2)",    27.0, 18, 12, false]
+  ["LED 1 (IO16)",   44.5, 18, 12, false ],
+  ["LED 2 (IO2)",    27.0, 18, 12, true]
 ];
 
 $fn = 64;

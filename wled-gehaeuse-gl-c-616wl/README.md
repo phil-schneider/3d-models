@@ -39,7 +39,7 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
   (beim Import „als ein Objekt laden“ bestätigen) und der Einlage schwarzes Filament zuweisen. Die Einlage liegt beim Druck
   ganz unten (Sichtseite). Mit AMS automatisch, ohne AMS per Filamentwechsel nach den ersten 0,6 mm.
 - **Wände:** mindestens 4 Wandlinien empfohlen, damit die Außenwand dicht ist.
-- **Ausbrechöffnungen:** Die geschlossenen Löcher (Ethernet, LED 2) sind mit dünner Haut (0,8 mm) gedruckt und lassen sich bei Bedarf
+- **Ausbrechöffnungen:** Die geschlossenen Löcher (Ethernet, LED 1) sind mit dünner Haut (0,8 mm) gedruckt und lassen sich bei Bedarf
   mit einem Schraubendreher ausbrechen. Die Haut nicht durch zu hohe Flussrate oder „Lücken füllen“ verstärken.
 
 ## Zukaufteile
@@ -47,7 +47,7 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 | Teil | Anzahl | Hinweis |
 |---|---|---|
 | Membrantülle 16 mm (A 14, B 16, C 21, D 2,5 mm) | 2 | Stromseite: Durchgang Hohlstecker/USB-C/Kabel, Ethernet (Ausbruch) |
-| Membrantülle 12 mm (A 10, B 12, C 17, D 2,5 mm) | 2 | LED-Seite: LED 1 (offen), LED 2 (Ausbruch) |
+| Membrantülle 12 mm (A 10, B 12, C 17, D 2,5 mm) | 2 | LED-Seite: LED 2 (offen), LED 1 (Ausbruch) |
 | Schraube M3 × 10, gewindeformend in Kunststoff | 4 | Deckel; Vorbohrung 2,6 mm |
 | Holzschraube 4 mm, Senkkopf | 1 | Wandbefestigung, Länge je nach Wand |
 | Silikon-Rundschnur 2 mm, massiv (ca. 1 m) | 1 | nur falls die TPU-Dichtung nicht gedruckt wird |
@@ -58,8 +58,8 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 |---|---|---|---|
 | oben (Strom) | Durchgang Hohlstecker / USB-C / Kabel | 16 mm | offen |
 | oben (Strom) | Ethernet (RJ45) | 16 mm | Ausbrechöffnung |
-| unten (LED) | LED 1 (IO16) | 12 mm | offen |
-| unten (LED) | LED 2 (IO2) | 12 mm | Ausbrechöffnung |
+| unten (LED) | LED 2 (IO2) | 12 mm | offen |
+| unten (LED) | LED 1 (IO16) | 12 mm | Ausbrechöffnung |
 
 Die Lage der Löcher stammt aus der Herstellerzeichnung und einem Foto der Eingangsseite
 (Abgleich: `bilder/abgleich_eingang.png`).
