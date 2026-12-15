@@ -19,6 +19,7 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 | Wandstärke | 3 mm, an den Tüllen auf 2,5 mm ausgedünnt |
 | Halterung Controller | lose, nur durch zwei Rippen im Deckel gehalten (0,5 mm Luft), nicht verschraubt |
 | Deckel | 4 × M3 in den Innenecken, Tropfkante, umlaufende Feder auf Dichtung |
+| Zugentlastung | je LED-Loch eine Kabelbinder-Säule innen, Kabel liegt in einer Mulde und wird mit Kabelbinder fixiert |
 
 ## Teile (Ordner `stl/`)
 
@@ -51,6 +52,7 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 | Schraube M3 × 10, gewindeformend in Kunststoff | 4 | Deckel; Vorbohrung 2,6 mm |
 | Holzschraube 4 mm, Senkkopf | 1 | Wandbefestigung, Länge je nach Wand |
 | Silikon-Rundschnur 2 mm, massiv (ca. 1 m) | 1 | nur falls die TPU-Dichtung nicht gedruckt wird |
+| Kabelbinder, max. 3,6 mm breit | 2 | Zugentlastung der LED-Kabel |
 
 ## Anschlüsse und Durchführungen
 
@@ -64,6 +66,14 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 Die Lage der Löcher stammt aus der Herstellerzeichnung und einem Foto der Eingangsseite
 (Abgleich: `bilder/abgleich_eingang.png`).
 
+### Zugentlastung LED-Kabel
+
+Hinter jedem LED-Loch steht innen eine kleine Säule. Das Kabel liegt oben in einer Mulde (für ca. 6 mm Kabel-Ø),
+ein Kabelbinder (bis 3,6 mm breit) läuft quer durch den Tunnel in der Säule und wird um das Kabel festgezogen.
+So hängt das Gewicht des Kabels nicht an den Klemmen.
+
+![Zugentlastung](bilder/zugentlastung.png)
+
 ## Montage
 
 1. Benötigte Ausbrechöffnungen vorsichtig ausbrechen und entgraten.
@@ -72,6 +82,8 @@ Die Lage der Löcher stammt aus der Herstellerzeichnung und einem Foto der Einga
    Senkloch in der Mitte des Bodens festschrauben. Die Schraube liegt später unter dem Controller.
 4. Kabel durch die Membrantüllen führen (Membran mit einem Cuttermesser kreuzweise oder mittig anstechen,
    dann sitzt sie straff um das Kabel) und am Controller anschließen.
+   LED-Kabel vorher auf die Säule hinter dem Loch legen und mit einem Kabelbinder durch den Tunnel festziehen;
+   den Kabelmantel erst kurz hinter der Säule enden lassen.
 5. Controller einlegen, die Klemmen zeigen zur Deckelseite.
 6. TPU-Dichtung bzw. Silikonschnur in die Nut des Unterteils legen.
 7. Deckel aufsetzen und mit 4 × M3 × 10 verschrauben. Die Rippen im Deckel halten den Controller.
@@ -93,4 +105,5 @@ openscad -D 'part="gasket"' -o stl/dichtung_tpu.stl           wled_gehaeuse.scad
 
 Wichtige Parameter: `ctrl_l/ctrl_w/ctrl_h` (Controllermaße), `ctrl_clr` (Spiel), `gap_in`/`gap_end`
 (Raum an den Stirnseiten), `ports_left`/`ports_right` (Lage, Größe und offen/Ausbruch der Löcher),
-`lid_motif` (`"house9a"`, `"house"`, `"text"`, `"none"`) sowie die Lage von Haus, „9“ und „A“.
+`lid_motif` (`"house9a"`, `"house"`, `"text"`, `"none"`) sowie die Lage von Haus, „9“ und „A“,
+`strain_relief`/`sr_cable_d` (Zugentlastung an/aus, Kabeldurchmesser).

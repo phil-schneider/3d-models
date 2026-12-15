@@ -69,6 +69,15 @@ motif_depth   = 0.6;       // Tiefe der Gravur
 motif_scale   = 1.0;
 // Montage hochkant: Eingangsseite (x = 0) zeigt nach oben -> Motiv um 90° gedreht
 
+/* ---------- Zugentlastung LED-Kabel: Kabelbinder-Säule hinter jedem LED-Loch ---------- */
+strain_relief = true;
+sr_cable_d = 6;     // Kabel-Ø: Säulenoberkante = Lochmitte - Kabelradius
+sr_x       = 5;     // Säule in Längsrichtung
+sr_y       = 9;     // Säule quer (Kabel liegt oben drauf)
+sr_gap     = 8;     // Abstand Säule -> Innenseite LED-Wand (Platz für Tüllen-Innenrand)
+sr_tie_w   = 4.5;   // Kabelbinder-Tunnel (für Binder bis 3.6 mm breit)
+sr_tie_h   = 2.0;
+
 /* ---------- Deckelschrauben (Innenecken) ---------- */
 boss_d     = 7.5;
 boss_len   = 9;     // Dom hängt oben in der Ecke, darunter 45°-Stütze (druckbar ohne Support)
@@ -130,6 +139,18 @@ module port_cut(p, dir) {
 }
 
 /* ---------- Unterteil ---------- */
+module sr_post(p) {
+  top = p[2] - sr_cable_d/2;
+  x0  = L - wall - sr_gap - sr_x;
+  difference() {
+    translate([x0, p[1] - sr_y/2, floor_t - eps]) cube([sr_x, sr_y, top - floor_t + eps]);
+    // Tunnel quer durch die Säule, 2 mm unter der Oberkante
+    translate([x0 + (sr_x - sr_tie_w)/2, p[1] - sr_y/2 - 1, top - 2 - sr_tie_h]) cube([sr_tie_w, sr_y + 2, sr_tie_h]);
+    // Mulde oben, damit das Kabel nicht seitlich wegrutscht
+    translate([x0 - 1, p[1], top + sr_cable_d/2 - 1]) rotate([0, 90, 0]) cylinder(d = sr_cable_d, h = sr_x + 2, $fn = 32);
+  }
+}
+
 module box() {
   difference() {
     union() {
@@ -156,6 +177,8 @@ module box() {
         translate([cx0 + 8, yy, floor_t - eps]) cube([ctrl_l - 16, 4, standoff + eps]);
       // Dom der Wandschraube (gleich hoch wie Auflage)
       translate([L/2, W/2, 0]) cylinder(d = screw_boss_d, h = floor_t + standoff);
+      // Zugentlastung: Kabel liegt auf der Säule, Kabelbinder durch den Tunnel
+      if (strain_relief) for (p = ports_right) sr_post(p);
       // Endanschläge vor den Stirnseiten des Controllers (niedrig, an den Ecken)
       for (ex = [cx0 - ctrl_clr - 2, cx0 + ctrl_l + ctrl_clr], ey = [W - wall - 5])   // nur oben: unten sitzen die Befestigungsohren des Controllers
         translate([ex, ey, floor_t - eps]) cube([2, 5, standoff + 2.5]);
