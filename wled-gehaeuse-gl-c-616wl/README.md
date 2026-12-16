@@ -36,9 +36,13 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 
 - **Material:** PETG für Unterteil und Deckel (UV- und witterungsbeständiger als PLA), TPU für die Dichtung.
 - **Ohne Stützen druckbar:** Die Schraubdome für die Deckelschrauben hängen oben in den Ecken und haben eine 45°-Stütze angeformt.
+- **Fertige Bambu-Studio-Projekte (Ordner `bambu/`):** `gehaeuse_unterteil_P2S.3mf` und `gehaeuse_deckel_P2S.3mf`
+  (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
+  Im Deckel-Projekt liegt die optionale TPU-Dichtung auf Platte 2.
 - **Deckel zweifarbig:** `deckel.stl` und `deckel_einlage_schwarz.stl` gemeinsam als ein Objekt mit zwei Teilen in Bambu Studio laden
   (beim Import „als ein Objekt laden“ bestätigen) und der Einlage schwarzes Filament zuweisen. Die Einlage liegt beim Druck
-  ganz unten (Sichtseite). Mit AMS automatisch, ohne AMS per Filamentwechsel nach den ersten 0,6 mm.
+  ganz unten (Sichtseite). Weiß und Schwarz teilen sich die ersten 3 Lagen, deshalb geht das nur mit AMS
+  (ein Filamentwechsel per Pause reicht nicht).
 - **Wände:** mindestens 4 Wandlinien empfohlen, damit die Außenwand dicht ist.
 - **Ausbrechöffnungen:** Die geschlossenen Löcher (Ethernet, LED 1) sind mit dünner Haut (0,8 mm) gedruckt und lassen sich bei Bedarf
   mit einem Schraubendreher ausbrechen. Die Haut nicht durch zu hohe Flussrate oder „Lücken füllen“ verstärken.
@@ -71,6 +75,8 @@ Die Lage der Löcher stammt aus der Herstellerzeichnung und einem Foto der Einga
 Hinter jedem LED-Loch steht innen eine kleine Säule. Das Kabel liegt oben in einer Mulde (für ca. 6 mm Kabel-Ø),
 ein Kabelbinder (bis 3,6 mm breit) läuft quer durch den Tunnel in der Säule und wird um das Kabel festgezogen.
 So hängt das Gewicht des Kabels nicht an den Klemmen.
+Die Säule ist 7 mm lang, damit neben dem 4,5 mm breiten Tunnel noch je 1,25 mm Wand stehen bleibt
+(bei 5 mm waren es nur 0,25 mm, die der Slicer nicht drucken kann und als „schwebende Region“ meldet).
 
 ![Zugentlastung](bilder/zugentlastung.png)
 
