@@ -79,10 +79,18 @@ sr_tie_w   = 4.5;   // Kabelbinder-Tunnel (für Binder bis 3.6 mm breit)
 sr_tie_h   = 2.0;
 
 /* ---------- Deckelschrauben (Innenecken) ---------- */
-boss_d     = 7.5;
-boss_len   = 9;     // Dom hängt oben in der Ecke, darunter 45°-Stütze (druckbar ohne Support)
-boss_pilot = 2.6;   // M3 gewindeformend, Schraube M3 x 10
-lid_hole   = 3.4;
+// v2: Messing-Gewindeeinsätze ruthex RX-M3x5.7 (Ø4.6 x 5.7, Bohrung Ø4.0, min. 6.7 tief, Wand min. 1.6)
+//     + Senkkopfschraube M3 x 10 (ISO 10642 / DIN 7991, Kopf Ø6, 90°) versenkt im Deckel
+// v1 (gedruckt): boss_d 7.5, gewindeformend direkt in Ø2.6, Deckel ohne Senkung -> use_inserts = false, lid_cs = false
+use_inserts  = true;
+boss_d       = 8.5;   // Einsatzbohrung 4.0 -> 2.25 mm Wand (Hersteller min. 1.6)
+boss_len     = 9;     // Dom hängt oben in der Ecke, darunter 45°-Stütze (druckbar ohne Support)
+boss_pilot   = 2.6;   // nur ohne Einsätze: M3 gewindeformend
+insert_hole  = 4.0;   // Bohrung für den Einsatz (Herstellerangabe)
+insert_depth = 7.5;   // min. 6.7, etwas Reserve für verdrängtes Material
+lid_hole     = 3.4;
+lid_cs       = true;  // Senkung für Senkkopf im Deckel
+lid_cs_d     = 6.9;   // Senkung oben (Kopf max. 6.72), 90°: Kopf sitzt bündig bis leicht vertieft
 boss_c     = wall + boss_d/2 - 0.3;
 boss_pos   = [[boss_c, boss_c], [L - boss_c, boss_c], [boss_c, W - boss_c], [L - boss_c, W - boss_c]];
 
@@ -189,7 +197,10 @@ module box() {
       cylinder(d1 = screw_d, d2 = screw_head, h = (screw_head - screw_d)/2);
     for (p = ports_left)  port_cut(p, 1);
     for (p = ports_right) port_cut(p, -1);
-    for (b = boss_pos) translate([b[0], b[1], H - boss_len + 1]) cylinder(d = boss_pilot, h = 20);
+    for (b = boss_pos) {
+      if (use_inserts) translate([b[0], b[1], H - insert_depth]) cylinder(d = insert_hole, h = insert_depth + 5);
+      else             translate([b[0], b[1], H - boss_len + 1]) cylinder(d = boss_pilot, h = 20);
+    }
   }
 }
 
@@ -205,7 +216,11 @@ module lid() {
         translate([x - 1, cy0 + 6, ctop + hold_gap]) cube([2, ctrl_w - 12, H - ctop - hold_gap + eps]);
     }
     translate([0, 0, H - eps]) linear_extrude(groove_d + eps) midline_ring(groove_w);
-    for (b = boss_pos) translate([b[0], b[1], H - 1]) cylinder(d = lid_hole, h = lid_t + 2);
+    for (b = boss_pos) {
+      translate([b[0], b[1], H - 1]) cylinder(d = lid_hole, h = lid_t + 2);
+      if (lid_cs) translate([b[0], b[1], H + lid_t - (lid_cs_d - lid_hole)/2])
+        cylinder(d1 = lid_hole, d2 = lid_cs_d, h = (lid_cs_d - lid_hole)/2 + eps);
+    }
     if (lid_motif == "house9a")
       translate([0, 0, H + lid_t - motif_depth]) linear_extrude(1) motif9a();
     if (lid_motif == "house")
