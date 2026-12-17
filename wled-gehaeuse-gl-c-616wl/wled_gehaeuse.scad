@@ -72,9 +72,9 @@ motif_scale   = 1.0;
 /* ---------- Zugentlastung LED-Kabel: Kabelbinder-Säule hinter jedem LED-Loch ---------- */
 strain_relief = true;
 sr_cable_d = 6;     // Kabel-Ø: Säulenoberkante = Lochmitte - Kabelradius
-sr_x       = 5;     // Säule in Längsrichtung
+sr_x       = 7;     // Säule in Längsrichtung (7 mm: Tunnelwände 1.25 mm, sonst "schwebend" im Slicer)
 sr_y       = 9;     // Säule quer (Kabel liegt oben drauf)
-sr_gap     = 8;     // Abstand Säule -> Innenseite LED-Wand (Platz für Tüllen-Innenrand)
+sr_gap     = 6;     // Abstand Säule -> Innenseite LED-Wand (Platz für Tüllen-Innenrand)
 sr_tie_w   = 4.5;   // Kabelbinder-Tunnel (für Binder bis 3.6 mm breit)
 sr_tie_h   = 2.0;
 
