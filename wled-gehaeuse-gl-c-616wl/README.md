@@ -13,10 +13,13 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 
 | Version | Stand | Git-Tag | Hinweis |
 |---|---|---|---|
-| **1** | Dezember 2026 | `v1` | **gedruckt** (Bambu P2S, PETG weiß + schwarze Einlage, Silikonschnur). Deckel mit 4 × M3 × 10 gewindeformend direkt in die Dome. |
+| **2** | 17.12.2026 | – | **aktuell.** Messing-Gewindeeinsätze M3 (ruthex RX-M3x5.7) in größeren Domen (Ø8,5), Deckel mit Senkung für Senkkopfschrauben M3 × 10. Sonst wie Version 1. |
+| 1 | Dezember 2026 | `v1` | gedruckt (Bambu P2S, PETG weiß + schwarze Einlage, Silikonschnur). Deckel mit 4 × M3 × 10 gewindeformend direkt in die Dome (Ø7,5, Vorbohrung 2,6). |
 
-Dieser Ordner beschreibt die gedruckte Version 1. Spätere Änderungen bekommen eine neue Versionsnummer;
-der gedruckte Stand bleibt über den Tag `v1` abrufbar.
+Dieser Ordner beschreibt Version 2. Der gedruckte Stand von Version 1 liegt im Commit
+[`5d0e6b0`](https://github.com/phil-schneider/3d-models/tree/5d0e6b091636c60b51386ef3ce3c8196b2c2acde/wled-gehaeuse-gl-c-616wl)
+(Tag `v1`, sobald gesetzt). In `wled_gehaeuse.scad` lässt sich die alte Verschraubung mit
+`use_inserts = false; lid_cs = false; boss_d = 7.5;` wiederherstellen.
 
 ## Eckdaten
 
@@ -27,7 +30,7 @@ der gedruckte Stand bleibt über den Tag `v1` abrufbar.
 | Spiel | 2 mm je Seite quer, 25 mm Raum an der Eingangsseite für starre Stecker, 15 mm an der LED-Seite |
 | Wandstärke | 3 mm, an den Tüllen auf 2,5 mm ausgedünnt |
 | Halterung Controller | lose, nur durch zwei Rippen im Deckel gehalten (0,5 mm Luft), nicht verschraubt |
-| Deckel | 4 × M3 in den Innenecken, Tropfkante, umlaufende Feder auf Dichtung |
+| Deckel | 4 × M3 Senkkopf in Messing-Gewindeeinsätzen (Dome in den Innenecken), Tropfkante, umlaufende Feder auf Dichtung |
 | Zugentlastung | je LED-Loch eine Kabelbinder-Säule innen, Kabel liegt in einer Mulde und wird mit Kabelbinder fixiert |
 
 ## Teile (Ordner `stl/`)
@@ -45,6 +48,7 @@ der gedruckte Stand bleibt über den Tag `v1` abrufbar.
 
 - **Material:** PETG für Unterteil und Deckel (UV- und witterungsbeständiger als PLA), TPU für die Dichtung.
 - **Ohne Stützen druckbar:** Die Schraubdome für die Deckelschrauben hängen oben in den Ecken und haben eine 45°-Stütze angeformt.
+  Die Senkungen im Deckel liegen beim Druck auf dem Bett und brauchen ebenfalls keine Stützen.
 - **Fertige Bambu-Studio-Projekte (Ordner `bambu/`):** `gehaeuse_unterteil_P2S.3mf` und `gehaeuse_deckel_P2S.3mf`
   (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
   Abgedichtet wird mit 2-mm-Silikonrundschnur, die TPU-Dichtung ist deshalb nicht im Projekt (STL bleibt als Alternative).
@@ -62,7 +66,8 @@ der gedruckte Stand bleibt über den Tag `v1` abrufbar.
 |---|---|---|
 | Membrantülle 16 mm (A 14, B 16, C 21, D 2,5 mm) | 2 | Stromseite: Durchgang Hohlstecker/USB-C/Kabel, Ethernet (Ausbruch) |
 | Membrantülle 12 mm (A 10, B 12, C 17, D 2,5 mm) | 2 | LED-Seite: LED 2 (offen), LED 1 (Ausbruch) |
-| Schraube M3 × 10, gewindeformend in Kunststoff | 4 | Deckel; Vorbohrung 2,6 mm |
+| Gewindeeinsatz Messing M3, ruthex RX-M3x5.7 (Ø4,6 × 5,7 mm) | 4 | Deckelschrauben; Bohrung Ø4,0, 7,5 mm tief, Dom Ø8,5 (2,25 mm Wand) |
+| Senkkopfschraube M3 × 10, ISO 10642 / DIN 7991, Edelstahl A2 | 4 | Deckel; Kopf sitzt bündig in der 90°-Senkung (Ø6,9) |
 | Holzschraube 4 mm, Senkkopf | 1 | Wandbefestigung, Länge je nach Wand |
 | Silikon-Rundschnur 2 mm, massiv (ca. 1 m) | 1 | nur falls die TPU-Dichtung nicht gedruckt wird |
 | Kabelbinder, max. 3,6 mm breit | 2 | Zugentlastung der LED-Kabel |
@@ -89,8 +94,17 @@ Die Säule ist 7 mm lang, damit neben dem 4,5 mm breiten Tunnel noch je 1,25 mm 
 
 ![Zugentlastung](bilder/zugentlastung.png)
 
+### Deckelverschraubung (Version 2)
+
+![Schnitt durch einen Dom](bilder/schnitt_dom_v2.png)
+
+Die Schraube greift 5,5 mm in den 5,7 mm langen Einsatz. Unter dem Einsatz bleiben ca. 1,6 mm Bohrung frei
+für verdrängtes Material.
+
 ## Montage
 
+0. Die 4 Gewindeeinsätze mit dem Lötkolben (ca. 220–240 °C für PETG, passende Spitze) senkrecht in die Dome
+   einschmelzen, bis sie bündig oder 0,1–0,2 mm unter der Oberkante sitzen. Nicht schief drücken.
 1. Benötigte Ausbrechöffnungen vorsichtig ausbrechen und entgraten.
 2. Membrantüllen in die offenen und ausgebrochenen Löcher einsetzen. Nicht benötigte Ausbrechöffnungen bleiben geschlossen.
 3. Unterteil hochkant an die Holzwand halten (Stromseite oben) und mit der Holzschraube durch das
@@ -101,7 +115,7 @@ Die Säule ist 7 mm lang, damit neben dem 4,5 mm breiten Tunnel noch je 1,25 mm 
    den Kabelmantel erst kurz hinter der Säule enden lassen.
 5. Controller einlegen, die Klemmen zeigen zur Deckelseite.
 6. TPU-Dichtung bzw. Silikonschnur in die Nut des Unterteils legen.
-7. Deckel aufsetzen und mit 4 × M3 × 10 verschrauben. Die Rippen im Deckel halten den Controller.
+7. Deckel aufsetzen und mit 4 × M3 × 10 Senkkopf in die Einsätze schrauben (nur handfest, die Dichtung soll nicht ganz zerquetscht werden). Die Rippen im Deckel halten den Controller.
 
 **Hinweis:** Bei hochkantiger Montage zeigen die Tüllen der Stromseite nach oben. An einer
 regenexponierten Stelle die Tüllen gut abdichten oder eine kleine Regenhaube vorsehen.
