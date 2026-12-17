@@ -38,7 +38,7 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 - **Ohne Stützen druckbar:** Die Schraubdome für die Deckelschrauben hängen oben in den Ecken und haben eine 45°-Stütze angeformt.
 - **Fertige Bambu-Studio-Projekte (Ordner `bambu/`):** `gehaeuse_unterteil_P2S.3mf` und `gehaeuse_deckel_P2S.3mf`
   (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
-  Im Deckel-Projekt liegt die optionale TPU-Dichtung auf Platte 2.
+  Abgedichtet wird mit 2-mm-Silikonrundschnur, die TPU-Dichtung ist deshalb nicht im Projekt (STL bleibt als Alternative).
 - **Deckel zweifarbig:** `deckel.stl` und `deckel_einlage_schwarz.stl` gemeinsam als ein Objekt mit zwei Teilen in Bambu Studio laden
   (beim Import „als ein Objekt laden“ bestätigen) und der Einlage schwarzes Filament zuweisen. Die Einlage liegt beim Druck
   ganz unten (Sichtseite). Weiß und Schwarz teilen sich die ersten 3 Lagen, deshalb geht das nur mit AMS
