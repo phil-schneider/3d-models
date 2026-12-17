@@ -9,6 +9,15 @@ befestigt, der Deckel ist mit einer TPU-Dichtung (oder Silikonschnur) abgedichte
 
 **Interaktive 3D-Ansicht:** https://claude.ai/artifact/4iB4FQ5JqtyUw9cRmHb3H1
 
+## Versionen
+
+| Version | Stand | Git-Tag | Hinweis |
+|---|---|---|---|
+| **1** | Dezember 2026 | `v1` | **gedruckt** (Bambu P2S, PETG weiß + schwarze Einlage, Silikonschnur). Deckel mit 4 × M3 × 10 gewindeformend direkt in die Dome. |
+
+Dieser Ordner beschreibt die gedruckte Version 1. Spätere Änderungen bekommen eine neue Versionsnummer;
+der gedruckte Stand bleibt über den Tag `v1` abrufbar.
+
 ## Eckdaten
 
 | | |
