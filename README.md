@@ -8,7 +8,7 @@ mit Druckhinweisen, Zukaufteilen und Montage.
 
 | Modell | Beschreibung | Material | Ordner |
 |---|---|---|---|
-| WLED-Controller-Gehäuse | Feuchtigkeitsgeschütztes Außengehäuse für den GLEDOPTO GL-C-616WL (Elite 2D-EXMU), hochkant an einer Holzwand, mit Membrantüllen, TPU-Dichtung und Deckel mit schwarzer Haus/„9A“-Einlage. Version 2 mit Messing-Gewindeeinsätzen, Version 1 gedruckt | PETG, TPU | [wled-gehaeuse-gl-c-616wl](wled-gehaeuse-gl-c-616wl/) |
+| WLED-Controller-Gehäuse | Feuchtigkeitsgeschütztes Außengehäuse für den GLEDOPTO GL-C-616WL (Elite 2D-EXMU), hochkant an einer Holzwand, mit Membrantüllen, TPU-Dichtung und Deckel mit schwarzer Haus/„9A“-Einlage. Version 2 mit Messing-Gewindeeinsätzen und Zylinderkopfschrauben, Version 1 gedruckt | PETG, TPU | [wled-gehaeuse-gl-c-616wl](wled-gehaeuse-gl-c-616wl/) |
 
 ## Aufbau eines Modellordners
 
