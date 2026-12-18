@@ -22,7 +22,8 @@ skirt_t, skirt_h, lid_clr = 1.6, 3.0, 0.4         # Tropfkante
 bc = 9.0                                          # Dommitte ab Außenkante
 boss_d, boss_len = 8.5, 9.0
 insert_hole, insert_depth = 4.0, 7.5              # ruthex RX-M3x5.7
-lid_hole, lid_cs_d, lid_pad = 3.4, 6.9, 1.0       # M3 Senkkopf DIN 7991, Deckel unter Schrauben 4 mm
+lid_hole, lid_pad, pad_d = 3.4, 3.0, 7.6         # Deckel unter den Schrauben 3 + 3 = 6 mm, Polster Ø7.6
+cb_d, cb_depth = 6.2, 3.2                         # Ansenkung für M3-Zylinderkopf (ISO 4762, Kopf Ø5.5 x 3) bündig
 xc, yc, zc0 = -13.0, 24.0, 6.0                    # Controller-Mitte, Unterseite Controller (Boden 3 + Steg 3)
 ctrl = (60.0, 30.0, 14.0); ctrl_clr = 0.5
 gr_d, gr_pocket_d, gr_panel = 16.0, 22.0, 2.5     # Membrantülle 16 mm (B16, C21, D2.5)
@@ -68,7 +69,7 @@ for x, y in bosses:
     strip_y = box(min(wx, wx + sx * reach), max(wx, wx + sx * reach), min(wy - 0.5 * sy, wy + 0.01 * sy), max(wy - 0.5 * sy, wy + 0.01 * sy), zb - drop, zb - drop + 0.01)
     disc = zcyl(boss_d / 2, x, y, zb - 0.01, zb + 0.01)
     base += (disc + strip_x).hull() + (disc + strip_y).hull()
-    base -= zcyl(boss_d / 2 + 0.4, x, y, top, B + 1)
+    base -= zcyl(pad_d / 2 + 0.4, x, y, top, B + 1)
     base -= zcyl(insert_hole / 2, x, y, top - insert_depth, top + 0.1, n=32)
 # Tüllen 16 mm: links vor der Hohlbuchse, unten für beide LED-Kabel; innen auf 2,5 mm ausgedünnt (+ Platz für Flansch)
 base -= xcyl(gr_d / 2, -W / 2 - 1, -W / 2 + t + 1, yc, gz)
@@ -103,10 +104,9 @@ lid = ext(lo, B, D)
 lid += ext(lo - outer.offset(lid_clr, R, 2.0, SEG), B - skirt_h, B)
 lid += ext(outer.offset(-(groove_c - tongue_w / 2), R, 2.0, SEG) - outer.offset(-(groove_c + tongue_w / 2), R, 2.0, SEG), B - tongue_h, B)
 for x, y in bosses:
-    lid += zcyl(boss_d / 2, x, y, B - lid_pad, B)
+    lid += zcyl(pad_d / 2, x, y, B - lid_pad, B)
     lid -= zcyl(lid_hole / 2, x, y, B - lid_pad - 1, D + 1, n=32)
-    cs_h = (lid_cs_d - lid_hole) / 2
-    lid -= zcyl(lid_hole / 2, x, y, D - cs_h, D + 0.01, r2=lid_cs_d / 2, n=32)
+    lid -= zcyl(cb_d / 2, x, y, D - cb_depth, D + 0.01, n=48)
 black2 = santa_kopf(lw=1.0 / kopf_scale).scale([kopf_scale, kopf_scale]).translate(list(kopf_pos))
 _, lat = laterne(line=1.0, henkel=False)
 for sx in (-1, 1): black2 = black2 + lat.scale([lat_scale, lat_scale]).translate([sx * lat_x, lat_y])
