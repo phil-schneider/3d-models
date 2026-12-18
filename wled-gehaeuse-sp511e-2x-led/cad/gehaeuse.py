@@ -59,7 +59,15 @@ base -= ext(outer.offset(-(groove_c - groove_w / 2), R, 2.0, SEG) - outer.offset
 for x, y in bosses:
     top = B - lid_pad
     base += zcyl(boss_d / 2, x, y, top - boss_len, top)
-    base += zcyl(0.3, x, y, top - boss_len - boss_d / 2, top - boss_len, r2=boss_d / 2)
+    # 45°-Stütze bis an beide Wände (ein freier Kegel würde in der Luft beginnen: „schwebende Regionen“)
+    zb, drop = top - boss_len, 11.0
+    wx = -W / 2 + t if x < 0 else W / 2 - t; wy = t if y < H / 2 else H - t
+    sx, sy = (1 if x < 0 else -1), (1 if y < H / 2 else -1)
+    reach = abs(x - wx) + boss_d / 2
+    strip_x = box(min(wx - 0.5 * sx, wx + 0.01 * sx), max(wx - 0.5 * sx, wx + 0.01 * sx), min(wy, wy + sy * reach), max(wy, wy + sy * reach), zb - drop, zb - drop + 0.01)
+    strip_y = box(min(wx, wx + sx * reach), max(wx, wx + sx * reach), min(wy - 0.5 * sy, wy + 0.01 * sy), max(wy - 0.5 * sy, wy + 0.01 * sy), zb - drop, zb - drop + 0.01)
+    disc = zcyl(boss_d / 2, x, y, zb - 0.01, zb + 0.01)
+    base += (disc + strip_x).hull() + (disc + strip_y).hull()
     base -= zcyl(boss_d / 2 + 0.4, x, y, top, B + 1)
     base -= zcyl(insert_hole / 2, x, y, top - insert_depth, top + 0.1, n=32)
 # Tüllen 16 mm: links vor der Hohlbuchse, unten für beide LED-Kabel; innen auf 2,5 mm ausgedünnt (+ Platz für Flansch)
