@@ -31,7 +31,7 @@ led_x = 26.0                                      # LED-Tülle unten
 screw = (0.0, 55.0); screw_d, screw_head = 4.5, 8.5
 pegs = [(-28.0, 78.0), (6.0, 78.0)]; peg_r, peg_top = 4.0, 25.0
 motif_depth = 0.6
-kopf_scale, kopf_pos = 0.88, (-2.0, 64.0)          # Weihnachtsmann-Kopf (Gesichtsmitte)
+kopf_scale, kopf_pos = 0.66, (-2.0, 60.0)          # Weihnachtsmann-Kopf (Gesichtsmitte), Linien 1 mm
 lat_scale, lat_x, lat_y = 0.95, 36.0, 17.0       # Laternen bei ±lat_x, Fuß auf lat_y
 
 def rr(x0, y0, x1, y1, r):
@@ -99,7 +99,7 @@ for x, y in bosses:
     lid -= zcyl(lid_hole / 2, x, y, B - lid_pad - 1, D + 1, n=32)
     cs_h = (lid_cs_d - lid_hole) / 2
     lid -= zcyl(lid_hole / 2, x, y, D - cs_h, D + 0.01, r2=lid_cs_d / 2, n=32)
-black2 = santa_kopf().scale([kopf_scale, kopf_scale]).translate(list(kopf_pos))
+black2 = santa_kopf(lw=1.0 / kopf_scale).scale([kopf_scale, kopf_scale]).translate(list(kopf_pos))
 _, lat = laterne(line=1.0, henkel=False)
 for sx in (-1, 1): black2 = black2 + lat.scale([lat_scale, lat_scale]).translate([sx * lat_x, lat_y])
 black = ext(black2, D - motif_depth, D)
