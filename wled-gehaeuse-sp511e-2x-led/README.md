@@ -20,7 +20,7 @@ Der Deckel ist weiß mit einer schwarzen Einlage: **Weihnachtsmann-Kopf** und zw
 | LED 1 + 2 | beide Leitungen gemeinsam durch eine Tülle unten rechts (Tülle zeigt nach unten, Regen tropft ab) |
 | Kabelraum | oben ca. 60 mm hoch: Halter für zwei JST-Kupplungen an der rechten Wand (13-mm-Schlitz), zwei Wickelstege Ø 8 mm mit Kragen, Clip für den IR-Empfänger |
 | Wandmontage | eine Holzschraube 4 mm mit Senkkopf in der Gehäusemitte (zwischen Controller und Kabelraum) |
-| Deckel | 4 × M3 × 10 Senkkopf (DIN 7991) in Messing-Gewindeeinsätzen (ruthex RX-M3x5.7) in hängenden Domen Ø 8,5 mm, unter den Schrauben 4 mm stark |
+| Deckel | 4 × M3 × 8 Zylinderkopf (ISO 4762, Innensechskant) bündig in Ansenkung Ø 6,2 × 3,2 mm, in Messing-Gewindeeinsätzen (ruthex RX-M3x5.7) in Domen Ø 8,5 mm mit 45°-Stützen; Deckel unter den Schrauben 6 mm stark |
 | Dichtung | 2-mm-Silikonrundschnur in einer Nut auf dem Rand (Rand innen oben auf 5 mm verbreitert), Deckel mit Feder und Tropfkante |
 
 ![Innenansicht](bilder/innen.png)
@@ -41,7 +41,7 @@ Der Deckel ist weiß mit einer schwarzen Einlage: **Weihnachtsmann-Kopf** und zw
   (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
 - **Deckel zweifarbig:** Filament 1 weiß, 2 schwarz. Die Einlagen liegen ganz unten (Sichtseite) und teilen sich die
   ersten 3 Lagen mit dem Deckel, deshalb nur mit AMS druckbar.
-- **Ohne Stützen:** Dome mit 45°-Kegel, Innenkante oben mit 45°-Treppe, Senkungen liegen beim Deckeldruck auf dem Bett.
+- **Ohne Stützen:** Dome mit 45°-Stützen bis an die Wände, Innenkante oben mit 45°-Treppe, Ansenkungen liegen beim Deckeldruck auf dem Bett.
 
 ## Zukaufteile
 
@@ -49,7 +49,7 @@ Der Deckel ist weiß mit einer schwarzen Einlage: **Weihnachtsmann-Kopf** und zw
 |---|---|
 | Membrantülle 16 mm (Loch 16, Flansch 21, Nut 2,5) | 2 |
 | Gewindeeinsatz M3 ruthex RX-M3x5.7 (Bohrung 4,0 mm) | 4 |
-| Senkkopfschraube M3 × 10 DIN 7991 | 4 |
+| Zylinderkopfschraube M3 × 8 ISO 4762 (M3 × 10 passt auch) | 4 |
 | Silikonrundschnur 2 mm massiv | ca. 40 cm |
 | Holzschraube 4 mm Senkkopf | 1 |
 
