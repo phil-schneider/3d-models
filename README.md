@@ -36,6 +36,10 @@ Abweichungen werden in der README des jeweiligen Modells begründet.
 9. **Ablauf:** zuerst eine 3D-Ansicht oder ein Vorschaubild, dann bei Bedarf ein dünner Probedruck zum
    Prüfen der Maße, erst danach die endgültigen Druckdateien.
 10. **Ablage:** jedes Modell in einem eigenen Unterordner (siehe unten).
+11. **Versionsnummern der Bambu-Dateien:** jede Bambu-Studio-Datei trägt eine Versionsnummer im Dateinamen,
+    z. B. `gehaeuse_deckel_P2S_v4.3mf`. Sobald eine Datei heruntergeladen bzw. gedruckt wurde und danach etwas
+    geändert wird, bekommt sie eine neue Nummer, damit nie zwei verschiedene Stände denselben Namen haben. Die
+    Versionen werden in der README des Modells kurz beschrieben.
 
 ## Aufbau eines Modellordners
 
