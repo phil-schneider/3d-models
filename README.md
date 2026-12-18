@@ -20,8 +20,8 @@ Abweichungen werden in der README des jeweiligen Modells begründet.
 2. **Ohne Stützen druckbar:** Überhänge höchstens 45°. Schwebende Teile wie hängende Schraubdome bekommen
    angeformte, schräge Stützrippen.
 3. **Wandstärke:** Wände, Boden und Deckel sind 3 mm dick.
-4. **Deckelschrauben:** Senkkopfschrauben M3 × 10 (ISO 10642 / DIN 7991, Edelstahl A2). Der Deckel hat eine
-   90°-Senkung, damit die Köpfe bündig liegen.
+4. **Deckelschrauben:** Senkkopfschrauben M3 (ISO 10642 / DIN 7991, Edelstahl). Die Länge wird pro Modell
+   passend aus dem vorhandenen Sortiment gewählt. Der Deckel hat eine 90°-Senkung, damit die Köpfe bündig liegen.
 5. **Gewinde:** Messing-Gewindeeinsätze M3 (ruthex RX-M3x5.7), mit dem Lötkolben eingeschmolzen. Dafür
    Bohrung Ø 4,0 mm, 7,5 mm tief, in Domen mit Ø 8,5 mm.
 6. **Dichtung:** 2-mm-Silikonrundschnur (massiv) in einer umlaufenden Nut zwischen Gehäuse und Deckel.
