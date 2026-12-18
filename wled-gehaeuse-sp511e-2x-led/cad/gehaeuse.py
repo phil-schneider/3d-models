@@ -1,10 +1,11 @@
-# SP511E-Gehäuse, 2 LED-Ausgänge: Unterteil + Deckel mit Weihnachtsmann-Einlage (rot/schwarz).
+# SP511E-Gehäuse, 2 LED-Ausgänge: Unterteil + Deckel mit schwarzer Einlage (Weihnachtsmann-Kopf + 2 Milchkannen-Laternen).
 # Koordinaten (Montagelage): x Breite -50..50, y Höhe 0..110 (y=0 unten), z ab Wand (Rückwand außen z=0).
 # Aufruf: python gehaeuse.py <ausgabeordner>   (braucht manifold3d, numpy)
 import sys, os, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from manifold3d import Manifold, CrossSection, JoinType
-from santa import santa
+from santa_kopf import santa_kopf
+from laterne import laterne
 R = JoinType.Round
 SEG = 48
 
@@ -29,7 +30,9 @@ gz = 13.0                                         # Tüllenmitte (z) = Buchsenmi
 led_x = 26.0                                      # LED-Tülle unten
 screw = (0.0, 55.0); screw_d, screw_head = 4.5, 8.5
 pegs = [(-28.0, 78.0), (6.0, 78.0)]; peg_r, peg_top = 4.0, 25.0
-motif_scale, motif_depth, motif_y = 0.8, 0.6, 41.4
+motif_depth = 0.6
+kopf_scale, kopf_pos = 0.88, (-2.0, 64.0)          # Weihnachtsmann-Kopf (Gesichtsmitte)
+lat_scale, lat_x, lat_y = 0.95, 36.0, 17.0       # Laternen bei ±lat_x, Fuß auf lat_y
 
 def rr(x0, y0, x1, y1, r):
     return CrossSection.square([x1 - x0 - 2 * r, y1 - y0 - 2 * r]).translate([x0 + r, y0 + r]).offset(r, R, 2.0, SEG)
@@ -96,12 +99,11 @@ for x, y in bosses:
     lid -= zcyl(lid_hole / 2, x, y, B - lid_pad - 1, D + 1, n=32)
     cs_h = (lid_cs_d - lid_hole) / 2
     lid -= zcyl(lid_hole / 2, x, y, D - cs_h, D + 0.01, r2=lid_cs_d / 2, n=32)
-red2, black2, _ = santa(1.0, line=1.5)
-red2 = red2.scale([motif_scale, motif_scale]).translate([0, motif_y])
-black2 = black2.scale([motif_scale, motif_scale]).translate([0, motif_y])
-red = ext(red2, D - motif_depth, D)
+black2 = santa_kopf().scale([kopf_scale, kopf_scale]).translate(list(kopf_pos))
+_, lat = laterne(line=1.0, henkel=False)
+for sx in (-1, 1): black2 = black2 + lat.scale([lat_scale, lat_scale]).translate([sx * lat_x, lat_y])
 black = ext(black2, D - motif_depth, D)
-lid = lid - red - black
+lid = lid - black
 
 def write_stl(m, path):
     mesh = m.to_mesh(); v = np.array(mesh.vert_properties)[:, :3]; f = np.array(mesh.tri_verts)
@@ -116,8 +118,7 @@ out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 flip = lambda m: m.rotate([180, 0, 0]).translate([0, 0, D])
 write_stl(base, f'{out}/unterteil.stl')
 write_stl(flip(lid), f'{out}/deckel.stl')
-write_stl(flip(red), f'{out}/deckel_einlage_rot.stl')
 write_stl(flip(black), f'{out}/deckel_einlage_schwarz.stl')
 if len(sys.argv) > 2:   # Montagelage für die 3D-Ansicht
     a = sys.argv[2]; os.makedirs(a, exist_ok=True)
-    for name, m in (('unterteil', base), ('deckel', lid), ('rot', red), ('schwarz', black)): write_stl(m, f'{a}/{name}.stl')
+    for name, m in (('unterteil', base), ('deckel', lid), ('schwarz', black)): write_stl(m, f'{a}/{name}.stl')

@@ -3,7 +3,7 @@
 Feuchtigkeitsgeschütztes Wandgehäuse für den kleinen LED-Controller **SP511E** (60 × 30 × 14 mm, mit WLED)
 mit zwei LED-Ausgängen. Das Gehäuse hängt **hochkant** an der Wand: Controller unten, darüber ein Kabelraum
 für die ab Werk nach oben gebogenen JST-Kabel, die beiden JST-Kupplungen und etwas Reserve der LED-Leitungen.
-Der Deckel ist weiß mit einem eingelegten **Weihnachtsmann** (rot/schwarz).
+Der Deckel ist weiß mit einer schwarzen Einlage: **Weihnachtsmann-Kopf** und zwei **Milchkannen-Laternen** (Fenster mit Bergen und Hütte).
 
 ![Gesamtansicht](bilder/vorschau.png)
 
@@ -31,16 +31,15 @@ Der Deckel ist weiß mit einem eingelegten **Weihnachtsmann** (rot/schwarz).
 |---|---|---|
 | `unterteil.stl` | PETG weiß | Rückwand liegt auf dem Druckbett |
 | `deckel.stl` | PETG weiß | schon umgedreht: Außenseite mit Motiv liegt unten |
-| `deckel_einlage_rot.stl` | PETG rot | 0,6 mm Einlage (Mütze, Mantel, Nase) |
-| `deckel_einlage_schwarz.stl` | PETG schwarz | 0,6 mm Einlage (Umrisse, Gürtel, Stiefel, Handschuhe, Augen) |
+| `deckel_einlage_schwarz.stl` | PETG schwarz | 0,6 mm Einlage (Weihnachtsmann-Kopf, 2 Laternen) |
 
-![Weihnachtsmann](bilder/weihnachtsmann.png)
+![Deckelmotiv](bilder/deckel_motiv.png)
 
 ## Druckhinweise (Bambu Lab P2S)
 
 - **Bambu-Studio-Projekte (Ordner `bambu/`):** `sp511e_unterteil_P2S.3mf` und `sp511e_deckel_weihnachtsmann_P2S.3mf`
   (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
-- **Deckel dreifarbig:** Filament 1 weiß, 2 rot, 3 schwarz. Die Einlagen liegen ganz unten (Sichtseite) und teilen sich die
+- **Deckel zweifarbig:** Filament 1 weiß, 2 schwarz. Die Einlagen liegen ganz unten (Sichtseite) und teilen sich die
   ersten 3 Lagen mit dem Deckel, deshalb nur mit AMS druckbar.
 - **Ohne Stützen:** Dome mit 45°-Kegel, Innenkante oben mit 45°-Treppe, Senkungen liegen beim Deckeldruck auf dem Bett.
 
@@ -78,7 +77,7 @@ pip install manifold3d numpy
 python cad/gehaeuse.py stl
 ```
 
-`santa.py` enthält das Weihnachtsmann-Motiv (eigene, einfache Zeichnung).
+`santa_kopf.py` (Weihnachtsmann-Kopf) und `laterne.py` (Milchkannen-Laterne) enthalten das Deckelmotiv (eigene Zeichnungen), `santa.py` die gemeinsamen Zeichenhilfen.
 
 ## Offene Punkte
 
