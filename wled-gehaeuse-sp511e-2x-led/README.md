@@ -1,5 +1,7 @@
 # Außengehäuse für WLED-Controller SP511E (2 LED-Ausgänge)
 
+**Version: V4** (18.12.2026)
+
 Feuchtigkeitsgeschütztes Wandgehäuse für den kleinen LED-Controller **SP511E** (60 × 30 × 14 mm, mit WLED)
 mit zwei LED-Ausgängen. Das Gehäuse hängt **hochkant** an der Wand: Controller unten, darüber ein Kabelraum
 für die ab Werk nach oben gebogenen JST-Kabel, die beiden JST-Kupplungen und etwas Reserve der LED-Leitungen.
@@ -37,7 +39,7 @@ Der Deckel ist weiß mit einer schwarzen Einlage: **Weihnachtsmann-Kopf** und zw
 
 ## Druckhinweise (Bambu Lab P2S)
 
-- **Bambu-Studio-Projekt (Ordner `bambu/`):** `sp511e_gehaeuse_P2S.3mf` mit 2 Platten (Platte 1 Deckel weiß + schwarz, Platte 2 Unterteil weiß)
+- **Bambu-Studio-Projekt (Ordner `bambu/`):** `sp511e_gehaeuse_v4_P2S.3mf` (V4) mit 2 Platten (Platte 1 Deckel weiß + schwarz, Platte 2 Unterteil weiß)
   (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
 - **Deckel zweifarbig:** Filament 1 weiß, 2 schwarz. Die Einlagen liegen ganz unten (Sichtseite) und teilen sich die
   ersten 3 Lagen mit dem Deckel, deshalb nur mit AMS druckbar.
