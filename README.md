@@ -9,13 +9,14 @@ mit Druckhinweisen, Zukaufteilen und Montage.
 | Modell | Beschreibung | Material | Ordner |
 |---|---|---|---|
 | WLED-Controller-Gehäuse | Feuchtigkeitsgeschütztes Außengehäuse für den GLEDOPTO GL-C-616WL (Elite 2D-EXMU), hochkant an einer Holzwand, mit Membrantüllen, TPU-Dichtung und Deckel mit schwarzer Haus/„9A“-Einlage. Version 2 mit Messing-Gewindeeinsätzen, Version 1 gedruckt | PETG, TPU | [wled-gehaeuse-gl-c-616wl](wled-gehaeuse-gl-c-616wl/) |
+| WLED-Gehäuse SP511E (2 LED-Ausgänge) | Wandgehäuse für den kleinen SP511E mit Kabelraum für JST-Kupplungen, Strom direkt seitlich in die Buchse, beide LED-Kabel unten durch eine Tülle, Deckel weiß mit Weihnachtsmann-Einlage (rot/schwarz). Mit dünnem PLA-Probedruck | PETG | [wled-gehaeuse-sp511e-2x-led](wled-gehaeuse-sp511e-2x-led/) |
 
 ## Aufbau eines Modellordners
 
 ```
 <modellname>/
 ├── README.md        Beschreibung, Druckhinweise, Zukaufteile, Montage
-├── <modell>.scad    parametrische Quelle (falls vorhanden)
+├── <modell>.scad    parametrische Quelle (falls vorhanden, sonst cad/)
 ├── stl/             druckfertige Teile
 └── bilder/          Vorschaubilder
 ```
