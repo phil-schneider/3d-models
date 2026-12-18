@@ -80,8 +80,8 @@ sr_tie_h   = 2.0;
 
 /* ---------- Deckelschrauben (Innenecken) ---------- */
 // v2: Messing-Gewindeeinsätze ruthex RX-M3x5.7 (Ø4.6 x 5.7, Bohrung Ø4.0, min. 6.7 tief, Wand min. 1.6)
-//     + Senkkopfschraube M3 x 10 (ISO 10642 / DIN 7991, Kopf Ø6, 90°) versenkt im Deckel
-// v1 (gedruckt): boss_d 7.5, gewindeformend direkt in Ø2.6, Deckel ohne Senkung -> use_inserts = false, lid_cs = false
+//     + Zylinderkopfschraube M3 x 8 (ISO 4762 / DIN 912, Kopf Ø5.5 x 3) bündig in zylindrischer Ansenkung
+// v1 (gedruckt): boss_d 7.5, gewindeformend direkt in Ø2.6, Deckel ohne Senkung -> use_inserts = false, lid_head = "none"
 use_inserts  = true;
 boss_d       = 8.5;   // Einsatzbohrung 4.0 -> 2.25 mm Wand (Hersteller min. 1.6)
 boss_len     = 9;     // Dom hängt oben in der Ecke, darunter 45°-Stütze (druckbar ohne Support)
@@ -89,8 +89,10 @@ boss_pilot   = 2.6;   // nur ohne Einsätze: M3 gewindeformend
 insert_hole  = 4.0;   // Bohrung für den Einsatz (Herstellerangabe)
 insert_depth = 7.5;   // min. 6.7, etwas Reserve für verdrängtes Material
 lid_hole     = 3.4;
-lid_cs       = true;  // Senkung für Senkkopf im Deckel
-lid_cs_d     = 6.9;   // Senkung oben (Kopf max. 6.72), 90°: Kopf sitzt bündig bis leicht vertieft
+lid_head     = "cyl"; // "cyl" = Ansenkung für Zylinderkopf, "cs" = 90°-Senkung für Senkkopf, "none"
+lid_cb_d     = 6.2;   // Ansenkung Ø (Kopf Ø5.5)
+lid_cb_h     = 3.1;   // Ansenkung tief (Kopf 3.0) -> Kopf bündig, 1.4 mm Deckel unter dem Kopf
+lid_cs_d     = 6.9;   // nur "cs": Senkung oben (Kopf max. 6.72)
 boss_c     = wall + boss_d/2 - 0.3;
 boss_pos   = [[boss_c, boss_c], [L - boss_c, boss_c], [boss_c, W - boss_c], [L - boss_c, W - boss_c]];
 
@@ -218,8 +220,14 @@ module lid() {
     translate([0, 0, H - eps]) linear_extrude(groove_d + eps) midline_ring(groove_w);
     for (b = boss_pos) {
       translate([b[0], b[1], H - 1]) cylinder(d = lid_hole, h = lid_t + 2);
-      if (lid_cs) translate([b[0], b[1], H + lid_t - (lid_cs_d - lid_hole)/2])
+      if (lid_head == "cs") translate([b[0], b[1], H + lid_t - (lid_cs_d - lid_hole)/2])
         cylinder(d1 = lid_hole, d2 = lid_cs_d, h = (lid_cs_d - lid_hole)/2 + eps);
+      if (lid_head == "cyl") translate([b[0], b[1], H + lid_t - lid_cb_h]) {
+        cylinder(d = lid_cb_d, h = lid_cb_h + 1);
+        // Brücken-Trick (Deckel wird kopfüber gedruckt): 1. Lage Schlitz, 2. Lage Quadrat, danach rundes Loch
+        translate([-lid_hole/2, -lid_cb_d/2, -0.2]) cube([lid_hole, lid_cb_d, 0.2 + eps]);
+        translate([-lid_hole/2, -lid_hole/2, -0.4]) cube([lid_hole, lid_hole, 0.2 + eps]);
+      }
     }
     if (lid_motif == "house9a")
       translate([0, 0, H + lid_t - motif_depth]) linear_extrude(1) motif9a();
