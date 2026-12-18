@@ -31,8 +31,8 @@ led_x = 26.0                                      # LED-Tülle unten
 screw = (0.0, 55.0); screw_d, screw_head = 4.5, 8.5
 pegs = [(-28.0, 78.0), (6.0, 78.0)]; peg_r, peg_top = 4.0, 25.0
 motif_depth = 0.6
-kopf_scale, kopf_pos = 0.66, (-2.0, 60.0)          # Weihnachtsmann-Kopf (Gesichtsmitte), Linien 1 mm
-lat_scale, lat_x, lat_y = 0.95, 36.0, 17.0       # Laternen bei ±lat_x, Fuß auf lat_y
+kopf_scale, kopf_pos = 0.58, (-2.0, 68.0)          # Weihnachtsmann-Kopf (Gesichtsmitte), Linien 1 mm
+lat_scale, lat_x, lat_y = 0.80, 29.0, 22.0       # Laternen bei ±lat_x, Fuß auf lat_y
 
 def rr(x0, y0, x1, y1, r):
     return CrossSection.square([x1 - x0 - 2 * r, y1 - y0 - 2 * r]).translate([x0 + r, y0 + r]).offset(r, R, 2.0, SEG)

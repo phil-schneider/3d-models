@@ -37,7 +37,7 @@ Der Deckel ist weiß mit einer schwarzen Einlage: **Weihnachtsmann-Kopf** und zw
 
 ## Druckhinweise (Bambu Lab P2S)
 
-- **Bambu-Studio-Projekte (Ordner `bambu/`):** `sp511e_unterteil_P2S.3mf` und `sp511e_deckel_weihnachtsmann_P2S.3mf`
+- **Bambu-Studio-Projekt (Ordner `bambu/`):** `sp511e_gehaeuse_P2S.3mf` mit 2 Platten (Platte 1 Deckel weiß + schwarz, Platte 2 Unterteil weiß)
   (P2S, 0,4-mm-Düse, 0.20mm Standard, Bambu PETG HF, Textured PEI, 4 Wände, 20 % Gyroid, keine Stützen).
 - **Deckel zweifarbig:** Filament 1 weiß, 2 schwarz. Die Einlagen liegen ganz unten (Sichtseite) und teilen sich die
   ersten 3 Lagen mit dem Deckel, deshalb nur mit AMS druckbar.
