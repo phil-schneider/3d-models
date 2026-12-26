@@ -1,0 +1,106 @@
+partdown 3
+part "Bodenwanne, Weiss" {
+  material "PLA"
+  color "#f3f3ef"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  use g = part("b_gehaeuse.part")
+  // Unterseite der Platine über dem Tisch; der Winkelstecker muss über den Akku passen
+  param pcb_z = 9.8 mm in 9..10.5 mm "Höhe der Platine"
+  let hinten = g.tiefe - g.wand
+  let breite = g.w - 2 * g.wand - 0.6 mm
+  // Boden zwischen den Seitenwänden
+  sketch boden_plan on xy { outline = rect(breite - 2.7 mm, hinten - 7.7 mm + 1 mm, center: [0, (hinten + 8.7 mm) / 2]) }
+  boden = extrude(boden_plan, 2.4 mm)
+  // Rand greift vorne in die Nut und gleitet seitlich auf den Schienen
+  sketch zunge_plan on xy(1.35 mm) { outline = rect(breite, hinten - 5.8 mm + 0.5 mm, center: [0, (hinten + 6.3 mm) / 2]) }
+  zunge = extrude(zunge_plan, 1.05 mm)
+  // Rückseite des Fusses
+  sketch heck_plan on xz(-g.tiefe) { outline = rect(g.w, g.fuss, center: [0, g.fuss / 2], corner: [0.6 mm, 0.6 mm, 3 mm, 3 mm]) }
+  heck = extrude(heck_plan, g.wand)
+  frame aussen = place(origin: [0, g.tiefe, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  // Eckpfosten tragen hinten das Dach des Gehäuses
+  sketch pfosten_plan on xy(1.4 mm) { pfosten = rect(4 mm, 2.2 mm, center: [-64 mm, 75 mm]) + rect(4 mm, 2.2 mm, center: [36 mm, 75 mm]) }
+  eckpfosten = extrude(pfosten_plan, g.fuss - 2 mm - 0.2 mm - 1.4 mm)
+  // Griffmulde zum Herausziehen
+  sketch griff_plan on heck.back { mulde = rect(40 mm, 8 mm, center: [-14 mm, 9 mm], corner: 2 mm) }
+  griffmulde = cut(griff_plan, depth: 1.2 mm)
+  // Auflagen für die Platine; vorne links bleibt der Rand für den Stecker frei
+  sketch ecken on xy(1 mm) { hl = rect(6 mm, 6 mm, center: [-39.7 mm, 60.2 mm])
+    hr = rect(6 mm, 6 mm, center: [37.3 mm, 60.2 mm])
+    vr = rect(6 mm, 6 mm, center: [37.3 mm, 21 mm])
+    vl = rect(4 mm, 4 mm, center: [-40.7 mm, 22 mm])
+    vm = rect(3.4 mm, 3 mm, center: [-15.2 mm, 19.4 mm]) }
+  stuetzen = extrude(ecken, pcb_z + 0.7 mm)
+  // why: Fach für die gemessene Breite von 41.1 mm; vorne Anschlag, hinten 0.35 mm Luft
+  sketch pcb_fach on xy(pcb_z + 10 mm) { fach = rect(80.8 mm, 41.45 mm, center: [-1.2 mm, 40.025 mm]) }
+  platinenfach = cut(pcb_fach, depth: 10 mm)
+  // why: Quetschrippen drücken die Platine nach vorne, damit sie beim Tastendruck nicht ausweicht
+  sketch rippchen on xy(pcb_z) { rippe = polygon([[-39.6 mm, 61.1 mm], [-38.8 mm, 60.2 mm], [-38 mm, 61.1 mm]]) + polygon([[35.6 mm, 61.1 mm], [36.4 mm, 60.2 mm], [37.2 mm, 61.1 mm]]) }
+  quetschrippen = extrude(rippchen, 1.6 mm)
+  // Vertiefungen für vier Klebefüsse, 10 mm
+  fuesse = hole(boden.bottom, at: [[-77 mm, -14 mm], [77 mm, -14 mm], [-77 mm, -70 mm], [77 mm, -70 mm]], d: 10.4 mm, depth: 0.5 mm)
+  // Kamm führt die drei Tastenstössel, oben offen zum Einschieben
+  sketch kamm_plan on xz(-11.5 mm) { kamm = rect(29.8 mm, 15.5 mm, center: [0, 9.25 mm]) - repeat(rect(5.4 mm, 12 mm, center: [0, 15.8 mm]), at: [[-9.3 mm, 0], [0, 0], [9.3 mm, 0]]) }
+  kamm = extrude(kamm_plan, 3 mm, down: true)
+  // Fenster für den Stecker des Stromkabels, hinten und seitlich gleich gross
+  sketch fenster_h on heck.back { fenster = rect(14 mm, 8.5 mm, center: [-70 mm, 10.5 mm], corner: 2 mm) }
+  fenster_hinten = cut(fenster_h, depth: 2.4 mm)
+  sketch rand_h on heck.back { rand = rect(16.4 mm, 10.9 mm, center: [-70 mm, 10.5 mm], corner: 2.6 mm) }
+  rand_hinten = cut(rand_h, depth: 0.9 mm)
+  // Durchlässe für die Zapfen des Wandhalters, ohne Kontakt
+  sketch zapfen_plan on heck.back { loecher = rect(13.4 mm, 7.1 mm, center: [78 mm, 15.25 mm], corner: 0.8 mm) + rect(13.4 mm, 7.1 mm, center: [-49 mm, 15.25 mm], corner: 0.8 mm) }
+  zapfenloecher = cut(zapfen_plan, depth: 2.4 mm)
+  // Seitenwange schliesst den Ausschnitt im Gehäuse
+  sketch wange_plan on xz(-75.8 mm) { wange = polygon([[86.4 mm, 3.35 mm], [88.8 mm, 4.85 mm], [88.8 mm, 17.25 mm], [86.4 mm, 17.25 mm]]) }
+  wange = extrude(wange_plan, 23.55 mm)
+  // Rahmen hält den Buchsenhalter wahlweise nach hinten oder zur Seite
+  sketch rahmen_plan on xy(1.4 mm) { rahmen = polygon([[58 mm, 48 mm], [80.5 mm, 48 mm], [80.5 mm, 52.3 mm], [86 mm, 52.3 mm], [86 mm, 76 mm], [58 mm, 76 mm]]) - rect(16 mm, 26 mm, center: [70 mm, 63.5 mm]) - rect(26 mm, 16 mm, center: [74.3 mm, 62 mm]) }
+  halterrahmen = extrude(rahmen_plan, 6 mm)
+  sketch steg_plan on xy(3.3 mm) { stege = rect(2 mm, 1.6 mm, center: [85.8 mm, 53.1 mm]) + rect(2 mm, 5.7 mm, center: [85.8 mm, 72.85 mm]) }
+  wangenstege = extrude(steg_plan, 4.1 mm)
+  sketch schwelle_plan on xz(-70.5 mm) { schwelle = polygon([[84.4 mm, 2.3 mm], [86.1 mm, 2.3 mm], [86.1 mm, 3.1 mm], [86.6 mm, 3.4 mm], [86.6 mm, 4.5 mm]]) }
+  schwelle = extrude(schwelle_plan, 17.3 mm)
+  // Dieselben Fenster in der Wange
+  sketch fenster_s on yz(g.w / 2) { fenster = rect(14 mm, 8.5 mm, center: [62 mm, 10.5 mm], corner: 2 mm) }
+  fenster_seite = cut(fenster_s, depth: 2.4 mm)
+  sketch rand_s on yz(g.w / 2) { rand = rect(16.4 mm, 10.9 mm, center: [62 mm, 10.5 mm], corner: 2.6 mm) }
+  rand_seite = cut(rand_s, depth: 0.9 mm)
+  // Der Akkuschalter der Platine ist von unten erreichbar
+  sketch schalter_plan on boden.bottom { schalter = rect(12 mm, 8 mm, center: [27.8 mm, -17 mm], corner: 2 mm) }
+  schalter = cut(schalter_plan, depth: 3 mm)
+  // Rippe hält den Akku von der Platine fern
+  sketch rippe_plan on boden.top { rippe = rect(1.4 mm, 30 mm, center: [-44.2 mm, 40 mm]) }
+  akku_rippe = extrude(rippe_plan, 5 mm)
+  // Flaches Feld für die aufgeklebte WLAN-Antenne, weit weg vom Akku
+  sketch antenne_plan on boden.top { rahmen = rect(45 mm, 25 mm, center: [63 mm, 27 mm], corner: 2 mm) - rect(43 mm, 23 mm, center: [63 mm, 27 mm], corner: 1 mm) }
+  antennenfeld = extrude(antenne_plan, 0.6 mm)
+  // Federzunge im Boden: Taster drücken, Wanne herausziehen
+  sketch schlitz_plan on boden.top { schlitze = rect(1 mm, 50.6 mm, center: [2.5 mm, 49.3 mm]) + rect(1 mm, 50.6 mm, center: [25.5 mm, 49.3 mm]) + rect(24 mm, 1 mm, center: [14 mm, 74.1 mm]) }
+  schlitze = cut(schlitz_plan)
+  // why: die Schulter liegt unter dem Dach an, damit der Taster beim Tastendruck nicht kippt
+  sketch sockel_plan on xy(1.5 mm) { sockel = rect(21.6 mm, 10.2 mm, center: [14 mm, 67.8 mm]) }
+  sockel = extrude(sockel_plan, g.fuss - 1.7 mm - 1.5 mm)
+  // Lösetaster rastet in die Öffnung im Dach
+  sketch taster_plan on sockel.top { taster = rect(20 mm, 9 mm, center: [14 mm, 67.5 mm]) }
+  taster = extrude(taster_plan, 1.5 mm)
+  // Schräge vorne, damit er beim Einschieben von selbst nach unten federt
+  anlauf = chamfer(edges(taster.top, taster.front), 1.3 mm)
+  // Schacht für den Schraubendreher, hält Kabel und Schraube auseinander
+  sketch schacht_plan on xy(1.4 mm) { schacht = circle(d: 9.8 mm, center: [47.3 mm, 62 mm]) }
+  schacht = extrude(schacht_plan, 8.5 mm)
+  sketch zugang_plan on xy(10.5 mm) { zugang = circle(d: 7 mm, center: [47.3 mm, 62 mm]) }
+  zugang = cut(zugang_plan, depth: 12 mm)
+  frame pl = place(origin: [-41.2 mm, 19.32 mm, 9.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ak = place(origin: [-65.3 mm, 41 mm, 2.4 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame us = place(origin: [-26.6 mm, 17.6 mm, 13.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Platz für Buchsenhalter und Deckel: hinten oder seitlich
+  frame buchse_hinten = place(origin: [70 mm, 75.5 mm, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame buchse_seite = place(origin: [86.3 mm, 62 mm, 2.4 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame deckel_hinten = place(origin: [70 mm, g.tiefe, 10.5 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame deckel_seite = place(origin: [g.w / 2, 62 mm, 10.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame zug = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuss_k = axis(fuesse, at: boden.bottom)
+  frame print_bed = place(boden.bottom, at: [0, 0])
+}

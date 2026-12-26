@@ -1,0 +1,39 @@
+partdown 3
+part "Platine EE04 mit XIAO" {
+  bought
+  designation "aus dem TRMNL-Bausatz"
+  mass 20 g
+  color "#1f2226"
+  // Breite, Knöpfe und ihre Höhe nachgemessen (Platine Exxx V1.0); USB vom Foto, auf etwa 0.5 mm genau
+  param usb_x = 14.6 mm in 8..30 mm "USB-C ab Kante"
+  param knopf_x = 31.5 mm in 25..45 mm "Erster Knopf ab Kante"
+  param knopf_abstand = 9.3 mm in 6..13 mm "Abstand der Knöpfe"
+  param knopf_z = 2 mm in 1.5..5 mm "Knopfmitte über der Platine"
+  param knopf_y = 0.9 mm in 0.5..2.5 mm "Überstand der Knopfstifte"
+  sketch pcb_plan on xy { pcb = rect(80 mm, 41.1 mm, center: [40 mm, 20.55 mm], corner: 3 mm) }
+  pcb = extrude(pcb_plan, 1.6 mm)
+  bohrungen = hole(pcb.top, at: [[3.5 mm, 3.5 mm], [76.5 mm, 3.5 mm], [3.5 mm, 37.6 mm], [76.5 mm, 37.6 mm]], d: 2.7 mm)
+  sketch modul_plan on pcb.top { modul = rect(17.8 mm, 21 mm, center: [usb_x, 11.5 mm], corner: 1 mm) }
+  modul = extrude(modul_plan, 1.2 mm)
+  sketch schirm_plan on modul.top { schirm = rect(13 mm, 11 mm, center: [usb_x, 14.5 mm]) }
+  schirm = extrude(schirm_plan, 1.8 mm)
+  sketch usb_plan on xz(1.6 mm) { usb = rect(9 mm, 3.2 mm, center: [usb_x, 3.9 mm], corner: 1.5 mm) - rect(8 mm, 2.2 mm, center: [usb_x, 3.9 mm], corner: 1 mm) }
+  usb = extrude(usb_plan, 7.6 mm, down: true)
+  sketch knopf_plan on pcb.top { knopf = repeat(rect(4.6 mm, 3.6 mm, center: [knopf_x, 3.3 mm]), at: [[0, 0], [knopf_abstand, 0], [2 * knopf_abstand, 0], [3 * knopf_abstand, 0]]) }
+  knopf = extrude(knopf_plan, knopf_z + 1.8 mm)
+  sketch druck_plan on xz(knopf_y) { druck = repeat(circle(d: 2.2 mm, center: [knopf_x, 1.6 mm + knopf_z]), at: [[0, 0], [knopf_abstand, 0], [2 * knopf_abstand, 0], [3 * knopf_abstand, 0]]) }
+  druck = extrude(druck_plan, 4 mm, down: true)
+  sketch schalter_plan on pcb.top { schalter = rect(8 mm, 4 mm, center: [69 mm, 4.6 mm]) }
+  schalter = extrude(schalter_plan, 3.4 mm)
+  sketch fpc_plan on pcb.top { fpc24 = rect(15 mm, 6 mm, center: [30 mm, 37.6 mm])
+    fpc50 = rect(28 mm, 6 mm, center: [55 mm, 37.6 mm]) }
+  fpc = extrude(fpc_plan, 2 mm)
+  sketch jst_plan on pcb.top { jst = rect(8 mm, 11 mm, center: [7.2 mm, 28.8 mm]) }
+  jst = extrude(jst_plan, 5.4 mm)
+  color schirm "#c9ccd0"
+  color usb "#c9ccd0"
+  color druck "#d9d9d6"
+  color fpc "#e8e4d8"
+  color jst "#e8e4d8"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

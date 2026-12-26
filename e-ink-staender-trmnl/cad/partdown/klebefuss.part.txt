@@ -1,0 +1,11 @@
+partdown 3
+part "Haftgel-Fuss 10 mm" {
+  bought
+  designation "Haftpad aus Gel oder weichem Silikon, 10 mm rund, 2.5 mm hoch, wiederablösbar"
+  mass 0.3 g
+  color "#c9c9c4"
+  sketch plan on xy { outline = circle(d: 10 mm) }
+  fuss = extrude(plan, 2.5 mm)
+  kante = fillet(edges(fuss.end, fuss.sides), 0.8 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

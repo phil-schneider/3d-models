@@ -1,0 +1,29 @@
+partdown 3
+part "Taste weiter mit Stössel, Grau" {
+  material "PLA"
+  color "#8e9089"
+  made by print(walls: 3, infill: 20)
+  use g = part("b_gehaeuse.part")
+  // why: 0.4 mm Luft zum gemessenen Knopf, damit er nie dauernd gedrückt wird
+  param stoessel = 18 mm in 15..19 mm "Ende des Stössels"
+  let c = cos(g.lean)
+  let s = sin(g.lean)
+  let zt = g.taste_h * c
+  // Kappe, vorne bündig zur geneigten Front
+  sketch kappe_plan on xz(1 mm) { kappe = rect(8.7 mm, 8.4 mm, center: [9.3 mm, zt], corner: [0.6 mm, 4 mm, 4 mm, 0.6 mm]) }
+  kappe = extrude(kappe_plan, 9.5 mm, down: true)
+  // Kragen liegt innen an der Wand an
+  sketch kragen_plan on yz(4.95 mm) { kragen = polygon([[(2.7 mm + (zt - 5.6 mm) * s) / c, zt - 5.6 mm], [(2.7 mm + (zt + 5.6 mm) * s) / c, zt + 5.6 mm], [9 mm, zt + 5.6 mm], [9 mm, zt - 5.6 mm]]) }
+  kragen = extrude(kragen_plan, 8.7 mm)
+  // why: hohe Druckfläche verzeiht Abweichungen in der Höhe der Knöpfe
+  sketch stoessel_plan on xz(-8 mm) { stoessel = rect(5 mm, 6.9 mm, center: [9.3 mm, zt + 1.6 mm]) }
+  stab = extrude(stoessel_plan, stoessel - 8 mm, down: true)
+  // Schräge Vorderseite
+  sketch schraege_plan on yz { vorne = polygon([[-5 mm, -10 mm], [(-10 mm * s - 0.3 mm) / c, -10 mm], [(40 mm * s - 0.3 mm) / c, 40 mm], [-5 mm, 40 mm]]) }
+  schraege = cut(schraege_plan, depth: 60 mm, both: true)
+  frame flaeche = place(origin: [9.3 mm, (zt * s - 0.3 mm) / c, zt], z: [0, -c, s], x: [1, 0, 0])
+  sketch symbol_plan on flaeche { symbol = polygon([[-1.4 mm, 1.7 mm], [-1.4 mm, -1.7 mm], [1.6 mm, 0]]) }
+  symbol = cut(symbol_plan, depth: 0.4 mm)
+  frame sitz = place(origin: [0, 0, zt], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, (zt * s - 0.3 mm) / c, zt], z: [0, -c, s], x: [1, 0, 0])
+}

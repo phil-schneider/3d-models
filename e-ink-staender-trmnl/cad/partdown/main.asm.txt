@@ -1,0 +1,46 @@
+partdown 3
+assembly "E-Ink-Ständer mit Tasten vorne" {
+  use gehaeuse = part("b_gehaeuse.part")
+  use wanne = part("b_wanne.part")
+  use rueckwand = part("rueckwand.part")
+  use display = part("display.part")
+  use platine = part("platine.part")
+  use akku = part("akku.part")
+  let c = cos(gehaeuse.lean)
+  let s = sin(gehaeuse.lean)
+  // Die Wanne samt Platine, Akku und Kabel lässt sich nach hinten herausziehen
+  frame auszug = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  joint wanne_zug = prismatic(auszug, wanne.zug, same_way: true, limit: 0..80 mm, at: 0 mm)
+  joint rueck = fixed(gehaeuse.rueck, rueckwand.sitz, same_way: true)
+  // Display liegt 1.7 mm hinter der Front
+  frame bild = place(origin: [0, 1.7 mm * c + 20.3 mm * s, -1.7 mm * s + 20.3 mm * c], z: [0, -c, s], x: [1, 0, 0])
+  joint display_sitz = fixed(bild, display.sitz, same_way: true)
+  use fuesse = part("klebefuss.part", copies: 4)
+  joint fs = fixed(wanne.fuss_k, fuesse.sitz, same_way: true, offset_a: place(origin: [0, 0, -0.5 mm], z: [0, 0, 1]))
+  use stecker = part("winkelstecker.part")
+  joint stecker_sitz = fixed(wanne.us, stecker.sitz, same_way: true)
+  // Die Buchse für das Stromkabel sitzt hinten; seitlich wahlweise über wanne.buchse_seite
+  use buchsenhalter = part("buchsenhalter.part")
+  joint buchse_platz = fixed(wanne.buchse_hinten, buchsenhalter.sitz, same_way: true)
+  use buchse = part("buchse.part")
+  joint buchse_sitz = fixed(buchsenhalter.bu, buchse.sitz, same_way: true)
+  use deckel = part("deckel.part")
+  joint deckel_platz = fixed(wanne.deckel_seite, deckel.sitz, same_way: true)
+  // Wandhalter, hinter dem Ständer gezeigt; bei 0 mm ist das Gehäuse eingehängt
+  use wandhalter = part("wandhalter.part")
+  frame wand = place(origin: [0, 78.3 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  joint wand_abstand = prismatic(wand, wandhalter.gleit, same_way: true, limit: 0..130 mm, at: 120 mm)
+  // Schraube von unten sichert den Zapfen am Gehäuse; bei 0 mm ist sie eingedreht
+  use schraube = part("schraube.part")
+  joint schraube_weg = prismatic(wandhalter.sicherung, schraube.sitz, same_way: true, limit: 0..60 mm, at: 8 mm)
+  fit sicherung = threaded(schraube, wandhalter, pitch: 0.5 mm)
+  // Weg bis zum Knopf; der Knopf selbst gibt danach noch etwa 0.3 mm nach
+  use taste_1 = part("b_taste_1.part")
+  joint druck_1 = prismatic(gehaeuse.taste, taste_1.sitz, same_way: true, limit: -0.4..0 mm, at: 0 mm)
+  use taste_2 = part("b_taste_2.part")
+  joint druck_2 = prismatic(gehaeuse.taste, taste_2.sitz, same_way: true, limit: -0.4..0 mm, at: 0 mm)
+  use taste_3 = part("b_taste_3.part")
+  joint druck_3 = prismatic(gehaeuse.taste, taste_3.sitz, same_way: true, limit: -0.4..0 mm, at: 0 mm)
+  joint platine_sitz = fixed(wanne.pl, platine.sitz, same_way: true)
+  joint akku_sitz = fixed(wanne.ak, akku.sitz, same_way: true)
+}

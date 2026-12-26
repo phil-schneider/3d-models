@@ -1,0 +1,30 @@
+partdown 3
+part "Buchsenhalter, Weiss" {
+  material "PLA"
+  color "#f3f3ef"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: Mass der Buchse am Ende der Verlängerung, vor dem Druck nachmessen
+  param buchse_b = 12 mm in 9..13 mm "Breite der Buchse"
+  param buchse_h = 7 mm in 5..8 mm "Höhe der Buchse"
+  param buchse_l = 22 mm in 14..22 mm "Länge der Buchse"
+  // Klotz passt in beide Plätze der Wanne; das Dach hält ihn unten
+  sketch klotz_plan on xy { klotz = rect(15.6 mm, 24.8 mm, center: [0, -12.4 mm], corner: 0.6 mm) }
+  klotz = extrude(klotz_plan, 15.7 mm)
+  // Fase unten vorne, seitlich eingesetzt liegt dort die Schwelle der Wanne
+  fase = chamfer(edges(klotz.bottom, klotz.near([0, 0, 8 mm])), 2.5 mm)
+  // Bett für die Buchse, oben offen zum Einlegen
+  sketch bett_plan on xy(15.7 mm) { bett = rect(buchse_b + 0.3 mm, buchse_l + 1 mm, center: [0, 0.5 mm - buchse_l / 2]) }
+  bett = cut(bett_plan, depth: 7.6 mm + buchse_h / 2)
+  // Kabelschlitz; die Rückwand fängt den Druck beim Einstecken ab
+  sketch schlitz_plan on xy(15.7 mm) { schlitz = rect(5.2 mm, 14 mm, center: [0, -19 mm]) }
+  schlitz = cut(schlitz_plan, depth: 10.2 mm)
+  // Kerbe für einen Kabelbinder, der die Buchse festhält
+  sketch kerbe_plan on yz(9 mm) { kerbe = rect(4 mm, 6 mm, center: [-10 mm, 14.2 mm]) }
+  kerbe = cut(kerbe_plan, depth: 18 mm)
+  sketch rille_plan on xz(12 mm) { rille = polygon([[-9 mm, 17 mm], [-9 mm, -1 mm], [9 mm, -1 mm], [9 mm, 17 mm], [6.9 mm, 17 mm], [6.9 mm, 1.6 mm], [-6.9 mm, 1.6 mm], [-6.9 mm, 17 mm]]) }
+  rille = cut(rille_plan, depth: 4 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bu = place(origin: [0, 0, 8.1 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(klotz.bottom, at: [0, 0])
+}

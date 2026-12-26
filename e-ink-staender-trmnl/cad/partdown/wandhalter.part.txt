@@ -1,0 +1,31 @@
+partdown 3
+part "Wandhalter, Weiss" {
+  material "PLA"
+  color "#f3f3ef"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param dicke = 4 mm in 4..6 mm "Dicke der Platte"
+  param zapfen = 29.5 mm in 24..29.5 mm "Länge der Zapfen"
+  // Platte an der Wand, von vorne ganz vom Display verdeckt
+  sketch platte_plan on xz { platte = rect(148 mm, 47 mm, center: [-14 mm, 24 mm], corner: 5 mm) }
+  platte = extrude(platte_plan, dicke, down: true)
+  // Zwei Zapfen tragen das Gehäuse unter dem Dach seines Fusses
+  sketch zapfen_plan on xz(-1 mm) { zapfen = rect(12 mm, 6 mm, center: [-78 mm, 15.3 mm], corner: 0.6 mm) + rect(12 mm, 6 mm, center: [49 mm, 15.3 mm], corner: 0.6 mm) }
+  zapfen_koerper = extrude(zapfen_plan, zapfen + 1 mm)
+  // Schlitz macht den Rand der Zapfen zur Feder
+  sketch feder_plan on xy(19 mm) { schlitze = rect(1.2 mm, 26.5 mm, center: [-74.8 mm, -17.25 mm]) + rect(1.2 mm, 26.5 mm, center: [52.2 mm, -17.25 mm]) }
+  federschlitze = cut(feder_plan, depth: 8 mm)
+  // Rastnasen klicken in die Taschen des Gehäuses
+  sketch nasen_plan on xy(13.6 mm) { nasen = polygon([[-72.4 mm, -27.6 mm], [-71 mm, -26 mm], [-71 mm, -25.5 mm], [-72.4 mm, -24.1 mm]]) + polygon([[54.6 mm, -27.6 mm], [56 mm, -26 mm], [56 mm, -25.5 mm], [54.6 mm, -24.1 mm]]) }
+  nasen = extrude(nasen_plan, 3.4 mm)
+  // Schraubenlöcher über dem Fuss, eines länglich zum Ausrichten
+  sketch loch_plan on xz(1 mm) { rund = circle(d: 4.5 mm, center: [-60 mm, 35 mm])
+    lang = slot(from: [30 mm, 35 mm], to: [34 mm, 35 mm], width: 4.5 mm) }
+  schraubenloecher = cut(loch_plan, depth: dicke + 2 mm)
+  // Kernloch: die Sicherungsschraube schneidet sich ihr Gewinde selbst
+  sketch kern_plan on xy(18.4 mm) { kern = circle(d: 2.6 mm, center: [47.3 mm, -16.3 mm]) }
+  kernloch = cut(kern_plan, depth: 6.3 mm)
+  frame sicherung = place(origin: [47.3 mm, -16.3 mm, 10.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame gleit = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(platte.end, at: [0, 0])
+}

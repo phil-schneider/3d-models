@@ -1,0 +1,13 @@
+partdown 3
+part "Buchse der USB-C-Verlängerung" {
+  bought
+  designation ""
+  mass 5 g
+  color "#f1f1ef"
+  // rough: übliche Grösse, Kabel nicht dargestellt
+  sketch plan on xy { k = rect(12 mm, 7 mm, corner: 2 mm) }
+  koerper = extrude(plan, 22 mm, down: true)
+  sketch loch_plan on xy { loch = rect(9 mm, 3.2 mm, corner: 1.55 mm) }
+  loch = cut(loch_plan, depth: 6.7 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

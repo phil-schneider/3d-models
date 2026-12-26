@@ -1,0 +1,16 @@
+partdown 3
+part "Blinddeckel" {
+  material "PLA"
+  color "#f3f3ef"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Bündige Platte über dem unbenutzten Ausgang
+  sketch platte_plan on xy { platte = rect(16 mm, 10.5 mm, corner: 2.4 mm) }
+  platte = extrude(platte_plan, 0.85 mm, down: true)
+  // Zwei Federbeine klicken hinter der Wand ein
+  sketch beine_plan on xz(2.5 mm) { rechts = polygon([[5.4 mm, -0.5 mm], [6.8 mm, -0.5 mm], [6.8 mm, -2.55 mm], [7.4 mm, -3.1 mm], [6.6 mm, -5 mm], [5.4 mm, -5 mm]])
+    links = polygon([[-5.4 mm, -0.5 mm], [-6.8 mm, -0.5 mm], [-6.8 mm, -2.55 mm], [-7.4 mm, -3.1 mm], [-6.6 mm, -5 mm], [-5.4 mm, -5 mm]]) }
+  beine = extrude(beine_plan, 5 mm, down: true)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(platte.start, at: [0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Akku 2000 mAh" {
+  bought
+  designation "aus dem TRMNL-Bausatz"
+  mass 40 g
+  color "#c3c7cb"
+  // Nachgemessen; das Fach bietet Platz für 65 x 40.5 x 7 mm
+  param lang = 60.7 mm in 30..70 mm "Länge"
+  param breit = 39.5 mm in 20..60 mm "Breite"
+  param dick = 6.2 mm in 4..12 mm "Dicke"
+  sketch plan on xy { outline = rect(lang, breit, corner: 3 mm) }
+  zelle = extrude(plan, dick)
+  kante = fillet(edges(zelle.top, zelle.sides), 1.5 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

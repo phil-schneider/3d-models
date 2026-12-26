@@ -1,0 +1,26 @@
+partdown 3
+part "E-Ink-Display 7,5 Zoll" {
+  bought
+  designation "aus dem TRMNL-Bausatz"
+  mass 45 g
+  color "#e6e7e3"
+  // rough: Beispielbild, nur zur Ansicht
+  sketch panel_plan on xy { panel = rect(170.2 mm, 111.2 mm, center: [0, 55.6 mm], corner: 0.8 mm) }
+  panel = extrude(panel_plan, 1.25 mm, down: true)
+  sketch bild_plan on panel.start { uhr = text("15:34", height: 24 mm, font: bold, at: [-74 mm, 75 mm])
+    tag = text("Samstag, 26. Dezember", height: 5 mm, font: sans, at: [-74 mm, 63 mm])
+    strich = rect(148 mm, 0.8 mm, center: [0, 56 mm])
+    z1 = text("Aussen", height: 5 mm, font: sans, at: [-74 mm, 43 mm])
+    z2 = text("Innen", height: 5 mm, font: sans, at: [-24 mm, 43 mm])
+    z3 = text("Strom", height: 5 mm, font: sans, at: [28 mm, 43 mm])
+    w1 = text("4°", height: 13 mm, font: bold, at: [-74 mm, 23 mm])
+    w2 = text("21°", height: 13 mm, font: bold, at: [-24 mm, 23 mm])
+    b1 = rect(5 mm, 6 mm, center: [31 mm, 26 mm])
+    b2 = rect(5 mm, 12 mm, center: [39 mm, 29 mm])
+    b3 = rect(5 mm, 9 mm, center: [47 mm, 27.5 mm])
+    b4 = rect(5 mm, 15 mm, center: [55 mm, 30.5 mm])
+    b5 = rect(5 mm, 7 mm, center: [63 mm, 26.5 mm]) }
+  bild = extrude(bild_plan, 0.05 mm)
+  color bild "#2b2c2e"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

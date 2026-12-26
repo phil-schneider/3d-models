@@ -1,0 +1,141 @@
+partdown 3
+part "Gehäuse, Weiss" {
+  material "PLA"
+  color "#f3f3ef"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param lean = 15 deg in 8..22 deg "Neigung"
+  param w = 177.6 mm in 177.6..220 mm "Breite"
+  param h = 135.5 mm in 135.5..160 mm "Höhe der Front"
+  // why: der Akku ist 65 mm lang und liegt der Tiefe nach neben der Platine
+  param tiefe = 78 mm in 78..100 mm "Tiefe des Fusses"
+  param fuss = 20.5 mm in 20.5..30 mm "Höhe des Fusses"
+  param wand = 2.4 mm in 2..3 mm "Wandstärke"
+  // why: ohne Schrauben reicht so viel Tiefe für Display und Rückwand
+  param rahmen = 6.2 mm in 6.2..7 mm "Dicke des Rahmens"
+  // Außenmaß des Displays nach Datenblatt, plus Spiel
+  param disp_w = 170.8 mm in 170.4..172 mm "Displayfach Breite"
+  param disp_h = 111.8 mm in 111.4..113 mm "Displayfach Höhe"
+  // Rand unter dem Bild nach der Zeichnung des Displayherstellers
+  param rand_unten = 9.8 mm in 3..12 mm "Displayrand unter dem Bild"
+  param taste_h = 12.5 mm in 12..14 mm "Tastenhöhe über der Unterkante"
+  let c = cos(lean)
+  let s = sin(lean)
+  let fach_u = 20 mm
+  let hinten = tiefe - wand
+  let innen = w / 2 - wand
+  let dach = fuss - 2 mm
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Ebene der geneigten Front
+  frame front = place(origin: [0, 0, 0], z: [0, -c, s], x: [1, 0, 0])
+
+  // Schlanker Rahmen um das Display
+  sketch front_plan on front { outline = rect(w, h, center: [0, h / 2], corner: [3 mm, 3 mm, 6 mm, 6 mm]) }
+  rahmen_platte = extrude(front_plan, rahmen, down: true)
+  // Flacher Fuss für Platine und Akku
+  sketch fuss_profil on yz { outline = polygon([[0, 0], [fuss * s / c, fuss], [hinten, fuss], [hinten, 0]]) }
+  fuss_koerper = extrude(fuss_profil, w, both: true)
+  // Ebene Standfläche
+  standflaeche = cut(below: xy(0 mm))
+  // Weiche Kanten am Dach des Fusses
+  dachkante = fillet(edges(fuss_koerper.top, fuss_koerper.right + fuss_koerper.left), 3 mm)
+
+  // Hohlraum im Fuss, hinten und unten offen
+  sketch innen_profil on yz { hohl = polygon([[(wand - 2 mm * s) / c, -2 mm], [(wand + dach * s) / c, dach], [tiefe + 5 mm, dach], [tiefe + 5 mm, -2 mm]]) }
+  hohlraum = cut(innen_profil, depth: 2 * innen, both: true)
+  // Fach für das Display, von hinten eingelegt
+  sketch fach_plan on front { fach = rect(disp_w, disp_h, center: [0, fach_u + disp_h / 2]) }
+  fach = cut(fach_plan, depth: 2.2 mm, from: 1.6 mm)
+  // Unten offen zum Fuss, für Flachkabel und Federzungen
+  sketch durchgang_plan on front { durchgang = rect(disp_w, 8 mm, center: [0, fach_u + 4 mm]) }
+  durchgang = cut(durchgang_plan, depth: 5 mm, from: 1.6 mm)
+  // Schräge Führung: die Rückwand wird von oben eingeschoben
+  let nut_x = w / 2 - 1.8 mm
+  frame oben = place(origin: [0, (h + 5 mm) * s, (h + 5 mm) * c], z: [0, s, c], x: [1, 0, 0])
+  sketch fuehrung_plan on oben { profil = polygon([[-nut_x, 3.6 mm], [nut_x, 3.6 mm], [nut_x, 4.85 mm], [nut_x - 1.6 mm, 6.45 mm], [1.6 mm - nut_x, 6.45 mm], [-nut_x, 4.85 mm]]) }
+  fuehrung = cut(fuehrung_plan, depth: h + 5 mm - 22.5 mm)
+  // Weicher Übergang vom Displayfach in den Fuss, Platz für das Flachkabel
+  sketch uebergang_plan on front { schlitz = rect(disp_w, 2 mm, center: [0, fach_u - 0.7 mm]) }
+  uebergang = cut(uebergang_plan, depth: 4.2 mm, from: 2.4 mm)
+  // Sichtfenster
+  sketch fenster_plan on front { fenster = rect(164.2 mm, 98.9 mm, center: [0, fach_u + 0.3 mm + rand_unten + 48.95 mm], corner: 1 mm) }
+  fenster = cut(fenster_plan, depth: 3 mm)
+  // Auflage für die Unterkante des Displays, Mitte frei für das Flachkabel
+  // why: die Stege tragen beim Druck auch die Vorderkante des Fussdachs
+  sketch auflage_plan on front { auflagen = repeat(rect(26 mm, 1.2 mm, center: [0, fach_u - 0.7 mm]), at: [[-37 mm, 0], [37 mm, 0]]) + repeat(rect(9 mm, 1.2 mm, center: [0, fach_u - 0.7 mm]), at: [[-81.5 mm, 0], [81.5 mm, 0]]) }
+  auflage = extrude(auflage_plan, 2 mm, down: true, from: 2 mm)
+  sketch steg_plan on front { stege = repeat(rect(26 mm, 3.8 mm, center: [0, fach_u + 0.6 mm]), at: [[-37 mm, 0], [37 mm, 0]]) + repeat(rect(9 mm, 3.8 mm, center: [0, fach_u + 0.6 mm]), at: [[-81.5 mm, 0], [81.5 mm, 0]]) }
+  stege = extrude(steg_plan, 4.6 mm, down: true, from: 3.3 mm)
+
+  // Freiraum für den USB-Winkelstecker unter den Stegen
+  sketch stecker_plan on xz(-8.3 mm) { frei = rect(26 mm, 9 mm, center: [-31 mm, 13.4 mm]) }
+  stecker_frei = cut(stecker_plan, depth: 11 mm)
+  // Nut hinter der Unterkante, in die der Boden greift
+  sketch nut_profil on yz { block = polygon([[1.5 mm, 0], [1.5 mm, 4 mm], [7.5 mm, 4 mm], [7.5 mm, 0]]) }
+  nut_block = extrude(nut_profil, w - 4 mm, both: true)
+  sketch nut_schnitt on yz { nut = rect(5 mm, 1.55 mm, center: [6.5 mm, 1.875 mm]) }
+  nut = cut(nut_schnitt, depth: 2 * innen, both: true)
+
+  // Schienen: die Bodenwanne gleitet darauf wie eine Schublade
+  sketch schienen_plan on xz(-hinten) { rechts = rect(1.9 mm, 1.05 mm, center: [innen - 0.35 mm, 0.525 mm])
+    links = rect(1.9 mm, 1.05 mm, center: [0.35 mm - innen, 0.525 mm]) }
+  schienen = extrude(schienen_plan, hinten - 6 mm)
+  // Dach innen dünner, damit der Lösetaster beim Einschieben darunter passt
+  sketch gleit_plan on xy(dach + 0.5 mm) { gleit = rect(24.6 mm, 20 mm, center: [14 mm, 71.6 mm]) }
+  gleitbahn = cut(gleit_plan, depth: 2 mm)
+  // Öffnung, in der der Lösetaster einrastet
+  sketch loese_plan on xy(fuss + 1 mm) { oeffnung = rect(20.8 mm, 9.6 mm, center: [14 mm, 67.4 mm], corner: 0.8 mm) }
+  loese_loch = cut(loese_plan, depth: 4 mm)
+  // Rastnasen für die Federzungen der Rückwand
+  frame rast_l = place(origin: [-70 mm, 0, 0], z: [1, 0, 0], x: [0, s, c])
+  sketch nase_l on rast_l { nase = polygon([[12.4 mm, -1.8 mm], [12.75 mm, -2.4 mm], [13.95 mm, -3.6 mm], [14.6 mm, -3.6 mm], [17 mm, -2.4 mm], [17.4 mm, -1.8 mm]]) }
+  rastnase_l = extrude(nase_l, 12 mm)
+  frame rast_r = place(origin: [58 mm, 0, 0], z: [1, 0, 0], x: [0, s, c])
+  sketch nase_r on rast_r { nase = polygon([[12.4 mm, -1.8 mm], [12.75 mm, -2.4 mm], [13.95 mm, -3.6 mm], [14.6 mm, -3.6 mm], [17 mm, -2.4 mm], [17.4 mm, -1.8 mm]]) }
+  rastnase_r = extrude(nase_r, 12 mm)
+  // Rückseite der eingeschobenen Rückwand
+  frame rueck = place(origin: [0, 6 mm * c, -6 mm * s], z: [0, c, -s], x: [-1, 0, 0])
+
+  // Zwei Taschen unter dem Dach: hier trägt der Wandhalter das Gehäuse
+  sketch taschen_plan on xz(-hinten) { links = rect(15.6 mm, 8.2 mm, center: [-78.4 mm, 14.7 mm]) - rect(13 mm, 6.5 mm, center: [-78.2 mm, 15.25 mm])
+    rechts = rect(15.4 mm, 8.2 mm, center: [49 mm, 14.7 mm]) - rect(12.6 mm, 6.5 mm, center: [49 mm, 15.25 mm]) }
+  taschen = extrude(taschen_plan, 36.6 mm)
+  // Schräger Anfang, damit die Taschen ohne Stützen drucken
+  sketch anlauf_l on yz(-70 mm) { weg = polygon([[30 mm, 18.45 mm], [39.5 mm, 18.45 mm], [48 mm, 10 mm], [30 mm, 10 mm]]) }
+  taschenanlauf_l = cut(anlauf_l, depth: 16.35 mm)
+  sketch anlauf_r on yz(57 mm) { weg = polygon([[30 mm, 18.45 mm], [39.5 mm, 18.45 mm], [48 mm, 10 mm], [30 mm, 10 mm]]) }
+  taschenanlauf_r = cut(anlauf_r, depth: 16.35 mm)
+  sketch lippe_plan on xz(-40 mm) { lippe = rect(13 mm, 3 mm, center: [-78.2 mm, 10.7 mm]) + rect(12.6 mm, 3 mm, center: [49 mm, 10.7 mm]) }
+  taschenlippe = cut(lippe_plan, depth: 10.5 mm)
+  // Rastlöcher für die Federn des Wandhalters
+  sketch rast_plan on xy(17.3 mm) { raster = rect(3 mm, 4 mm, center: [-70.6 mm, 52.5 mm]) + rect(3 mm, 4 mm, center: [56 mm, 52.5 mm]) }
+  rastloecher = cut(rast_plan, depth: 4 mm)
+  // Durch dieses Loch sichert eine Schraube von unten den Zapfen des Wandhalters
+  sketch sicherung_plan on xy(12.5 mm) { loch = circle(d: 3.4 mm, center: [47.3 mm, 62 mm]) }
+  sicherungsloch = cut(sicherung_plan, depth: 2.5 mm)
+  // Ausschnitt rechts, hinten offen: hier sitzt der seitliche Kabelausgang der Wanne
+  sketch seite_plan on xz(-52 mm) { ausschnitt = polygon([[86 mm, 3 mm], [86.4 mm, 3 mm], [90 mm, 5.25 mm], [90 mm, 17.5 mm], [86 mm, 17.5 mm]]) }
+  seitenausschnitt = cut(seite_plan, depth: 25 mm)
+
+  // rough: Niederhalter über den kurzen Kanten der Platine
+  sketch halter_l on yz(-41.4 mm) { rippe = polygon([[19.5 mm, dach + 0.5 mm], [28.5 mm, 12 mm], [38.5 mm, 12 mm], [38.5 mm, dach + 0.5 mm]]) }
+  niederhalter_l = extrude(halter_l, 1.2 mm)
+  sketch halter_r on yz(37.4 mm) { rippe = polygon([[19.5 mm, dach + 0.5 mm], [28.5 mm, 12 mm], [38.5 mm, 12 mm], [38.5 mm, dach + 0.5 mm]]) }
+  niederhalter_r = extrude(halter_r, 1.2 mm)
+
+  // Eine gemeinsame Öffnung für die Tastenleiste
+  sketch tasten_plan on xz { oeffnung = rect(28 mm, 9 mm, center: [0, taste_h * c], corner: 4.3 mm) }
+  tasten_loch = cut(tasten_plan, depth: 8.5 mm)
+  // Kleiner Schlitz, um Reset mit einer Büroklammer zu drücken
+  sketch reset_plan on xz { loch = slot(from: [18.6 mm, 12.2 mm], to: [18.6 mm, 15.4 mm], width: 1.8 mm) }
+  reset_loch = cut(reset_plan, depth: 8.5 mm)
+  frame taste = place(origin: [0, 0, taste_h * c], z: [0, -1, 0], x: [1, 0, 0])
+
+  // Feine Fasen für eine ruhige Front
+  frontfase = chamfer(edges(rahmen_platte.start, rahmen_platte.sides), 0.8 mm)
+  fensterfase = chamfer(edges(rahmen_platte.start, fenster.walls), 1 mm)
+  // Druck mit der Front nach unten
+  frame print_bed = place(origin: [0, 40 mm * s, 40 mm * c], z: [0, -c, s], x: [1, 0, 0])
+}

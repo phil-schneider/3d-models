@@ -1,0 +1,13 @@
+partdown 3
+part "USB-C-Verlängerung, Winkelstecker" {
+  bought
+  designation "USB-C-Verlängerung 30 cm, Stecker 90 Grad seitlich gewinkelt, Buchse höchstens 12 x 7 x 22 mm"
+  mass 25 g
+  color "#f1f1ef"
+  // rough: übliche Grösse; Kabel selbst ist nicht dargestellt
+  sketch k_plan on xy(-3.5 mm) { k = polygon([[6 mm, 0], [-13 mm, 0], [-13 mm, -7.5 mm], [6 mm, -7.5 mm]], corner: 1.6 mm) }
+  koerper = extrude(k_plan, 7 mm)
+  sketch z_plan on xz(0.5 mm) { z = rect(7.6 mm, 1.8 mm, corner: 0.8 mm) }
+  zunge = extrude(z_plan, 5 mm, down: true)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

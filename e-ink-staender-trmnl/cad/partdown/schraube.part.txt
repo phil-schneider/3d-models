@@ -1,0 +1,15 @@
+partdown 3
+part "Sicherungsschraube M3 x 6" {
+  bought
+  designation "M3 x 6 mm, Linsenkopf, Kreuzschlitz"
+  material "Stainless steel 304"
+  // Kopf liegt unter der Tasche des Gehäuses an
+  sketch kopf_plan on xy { kopf = circle(d: 5.5 mm) }
+  kopf = extrude(kopf_plan, 2 mm)
+  // Schaft greift in den Zapfen des Wandhalters
+  sketch schaft_plan on xy(0.5 mm) { schaft = circle(d: 3 mm) }
+  schaft = extrude(schaft_plan, 6.5 mm, down: true)
+  sketch antrieb_plan on kopf.end { quer = rect(3 mm, 0.8 mm) + rect(0.8 mm, 3 mm) }
+  antrieb = cut(antrieb_plan, depth: 1.2 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
