@@ -13,11 +13,11 @@ part "Unterschale" {
   // rough: about 1.4 mm of the measured 11.48 mm should be solder tips, with 0.8 mm to spare
   param tails = 2.2 mm in 1.5..12 mm "Platz unter der Platine"
   param wall = 2.4 mm in 2..3.5 mm "Wandstärke"
-  // why: 2.4 mm groove for the rail on the display stand plus a 1.2 mm floor above it
-  param base_t = 3.6 mm in 3.4..5 mm "Bodenstärke"
+  // why: 2.8 mm groove for the rail on the display stand plus a 1.2 mm floor above it
+  param base_t = 4 mm in 3.8..5 mm "Bodenstärke"
   // why: 0.2 mm a side jams on some printers when both halves of the slide are printed
   param rail_gap = 0.25 mm in 0.1..0.4 mm "Spiel an der Schiene"
-  param grip = 0.6 mm in 0.3..0.8 mm "Rastung an der Schiene"
+  param grip = 0.85 mm in 0.3..1 mm "Rastung an der Schiene"
   param slack = 0.2 mm in 0..0.3 mm "Spiel im Falz"
   param click = 0.45 mm in 0.2..0.6 mm "Höhe der Rastnase"
 
@@ -58,21 +58,21 @@ part "Unterschale" {
   rests = extrude(rest_plan, board_z)
   // Dovetail groove underneath: slides onto the rail of the display stand, closed at one end as a stop
   sketch rail_plan on yz(14.5 mm) {
-    half = polygon([[-0.01 mm, -1 mm], [6 mm + rail_gap + 0.3 mm, -1 mm], [6 mm + rail_gap + 0.3 mm, 0], [6 mm + rail_gap, 0.3 mm], [7.2 mm + rail_gap, 1.2 mm], [7.2 mm + rail_gap, 2.4 mm], [-0.01 mm, 2.4 mm]])
+    half = polygon([[-0.01 mm, -1 mm], [6 mm + rail_gap + 0.3 mm, -1 mm], [6 mm + rail_gap + 0.3 mm, 0], [6 mm + rail_gap, 0.3 mm], [7.2 mm + rail_gap, 1.2 mm], [7.2 mm + rail_gap, 2.8 mm], [-0.01 mm, 2.8 mm]])
     outline = half + mirror(half, across: y)
   }
   rail_groove = cut(rail_plan, depth: 14.5 mm + out_w / 2 + 1 mm)
   // Spring arm beside the groove, its nub clicks into the notch of the rail
   sketch spring_plan on xy {
     window = rect(16.2 mm, 4.55 mm, center: [1.9 mm, 8.525 mm])
-    arm = rect(16 mm, 2.4 mm, center: [3 mm, 8.8 mm])
-    nub = polygon([[-5 mm, 7.7 mm], [-5 mm, 7.6 mm], [-3.8 mm, 7.2 mm - grip], [-2.6 mm, 7.2 mm - grip], [-1.4 mm, 7.6 mm], [-1.4 mm, 7.7 mm]])
+    arm = rect(16 mm, 2 mm, center: [3 mm, 8.6 mm])
+    nub = polygon([[-5 mm, 7.7 mm], [-5 mm, 7.6 mm], [-3.6 mm, 7.2 mm - grip], [-2.8 mm, 7.2 mm - grip], [-1.4 mm, 7.6 mm], [-1.4 mm, 7.7 mm]])
     outline = window - arm - nub
   }
-  spring_gap = cut(spring_plan, from: -2.4 mm, depth: 3.4 mm)
+  spring_gap = cut(spring_plan, from: -2.8 mm, depth: 3.8 mm)
   // Gap above the arm, so it moves freely under a closed floor that bridges cleanly from side to side
   sketch arm_top_plan on xy { over_arm = rect(16.2 mm, 4.55 mm, center: [1.9 mm, 8.525 mm]) }
-  arm_top_gap = cut(arm_top_plan, from: -2.4 mm, depth: 0.6 mm)
+  arm_top_gap = cut(arm_top_plan, from: -2.8 mm, depth: 0.6 mm)
   // Tongue that guides the upper half
   sketch tongue_plan on xy(seam_z - 0.01 mm) {
     outside = rect(in_w + 2 * tongue_t, in_l + 2 * tongue_t, corner: 2.1 mm)
