@@ -65,11 +65,14 @@ part "Unterschale" {
   // Spring arm beside the groove, its nub clicks into the notch of the rail
   sketch spring_plan on xy {
     window = rect(16.2 mm, 4.55 mm, center: [1.9 mm, 8.525 mm])
-    arm = rect(16 mm, 2 mm, center: [3 mm, 8.6 mm])
+    arm = rect(16 mm, 2.4 mm, center: [3 mm, 8.8 mm])
     nub = polygon([[-5 mm, 7.7 mm], [-5 mm, 7.6 mm], [-3.8 mm, 7.2 mm - grip], [-2.6 mm, 7.2 mm - grip], [-1.4 mm, 7.6 mm], [-1.4 mm, 7.7 mm]])
     outline = window - arm - nub
   }
-  spring_gap = cut(spring_plan, from: -base_t - 1 mm, depth: base_t + 2 mm)
+  spring_gap = cut(spring_plan, from: -2.4 mm, depth: 3.4 mm)
+  // Gap above the arm, so it moves freely under a closed floor that bridges cleanly from side to side
+  sketch arm_top_plan on xy { over_arm = rect(16.2 mm, 4.55 mm, center: [1.9 mm, 8.525 mm]) }
+  arm_top_gap = cut(arm_top_plan, from: -2.4 mm, depth: 0.6 mm)
   // Tongue that guides the upper half
   sketch tongue_plan on xy(seam_z - 0.01 mm) {
     outside = rect(in_w + 2 * tongue_t, in_l + 2 * tongue_t, corner: 2.1 mm)

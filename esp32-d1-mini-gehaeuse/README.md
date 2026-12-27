@@ -7,7 +7,7 @@ der USB-Anschluss, die rote Betriebs-LED soll durch den Deckel schimmern.
 Das Gehäuse funktioniert für sich allein. Unten hat es eine Schwalbenschwanz-Nut, mit der es sich auf eine Schiene
 hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben lässt.
 
-> **Stand v2: noch nicht gedruckt.** Nur die Gesamthöhe der Platine ist mit dem Messschieber gemessen. Passungen
+> **Stand v3: noch nicht gedruckt.** Nur die Gesamthöhe der Platine ist mit dem Messschieber gemessen. Passungen
 > und Rastkräfte sind gerechnet.
 
 ![Vorschau](bilder/vorschau.png)
@@ -28,8 +28,8 @@ hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben läs
 
 | Datei | Inhalt | Stützen |
 |---|---|---|
-| `bambu/esp32-d1-mini-gehaeuse_P2S_v2.3mf` | beide Schalen für Bambu Studio | nein |
-| `probedruck/passprobe_schiene_P2S_v1.3mf` | Passprobe, nur Schiene und Nut | nein |
+| `bambu/esp32-d1-mini-gehaeuse_P2S_v3.3mf` | Bambu-Studio-Projekt mit beiden Schalen | nein |
+| `probedruck/passprobe_schiene_P2S_v2.3mf` | Passprobe, nur Schiene und Nut | nein |
 | `stl/schale.stl` | Unterschale | nein |
 | `stl/deckel.stl` | Oberschale | nein |
 | `cad/esp32-d1-mini-gehaeuse.step` | ganzes Modell für andere CAD-Programme | |
@@ -40,11 +40,13 @@ hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben läs
 ## Druck
 
 Bambu Lab P2S, 0,2 mm Schichthöhe, PLA Basic Jade-Weiss, zusammen rund 13 g. Beide Schalen liegen mit der
-Aussenfläche auf dem Druckbett. Für einen warmen oder sonnigen Platz ist PETG besser, denn das Gehäuse hat keine
+Aussenfläche auf dem Druckbett. Das Projekt enthält Drucker (0,4-mm-Düse), Filament, Platte (Textured PEI),
+3 Wände und 20 % Füllung. Die Decke der Nut ist eine rund 18 mm breite Brücke, Stützen sind dort nicht vorgesehen.
+Das Projekt ist aus den offiziellen Bambu-Profilen erzeugt und noch nicht in Bambu Studio geöffnet. Für einen warmen oder sonnigen Platz ist PETG besser, denn das Gehäuse hat keine
 Lüftungsschlitze.
 
-Soll das Gehäuse auf den E-Ink-Ständer, zuerst die Passprobe drucken (etwa 7 g, die Schiene steht hochkant, am
-besten mit Brim). Klemmt oder wackelt sie, in `schale.part` die Werte `rail_gap` (Spiel, 0,25 mm pro Seite) und
+Soll das Gehäuse auf den E-Ink-Ständer, zuerst die Passprobe drucken (etwa 7 g, die Schiene steht hochkant, der
+Brim ist eingestellt). Klemmt oder wackelt sie, in `schale.part` die Werte `rail_gap` (Spiel, 0,25 mm pro Seite) und
 `grip` (Rastung, 0,6 mm) anpassen.
 
 **Abweichungen von den allgemeinen Regeln:** PLA statt PETG und Wände unter 3 mm, weil das Gehäuse nur im
@@ -70,5 +72,7 @@ Die Schiene gehört zu einer neueren Fassung des Ständergehäuses. Version 3 de
 
 ## Versionen
 
+- **v3:** vollständiges Bambu-Studio-Projekt statt reiner Geometrie; Decke der Nut über dem Federarm geschlossen, weil
+  sie beim Druck nur einseitig abgestützt war
 - **v2:** Nut und Rastfeder für die Schiene des E-Ink-Ständers, 2 mm höher
 - **v1:** erste Fassung ohne Nut, überholt und nicht abgelegt
