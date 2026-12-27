@@ -67,8 +67,7 @@ Zum Öffnen hinten in der Kerbe anheben. Die Reset-Taste ist nur bei offenem Geh
 Von hinten auf die Schiene schieben, bis das Gehäuse einrastet. Zum Lösen nach hinten abziehen. Der USB-Anschluss
 zeigt zur Mitte des Ständers. An der Wand muss das Gehäuse vor dem Einhängen des Ständers aufgeschoben werden.
 
-Die Schiene gehört zu einer neueren Fassung des Ständergehäuses. Version 3 des Ständers in diesem Repo hat sie
-**noch nicht**.
+Die Schiene ist ab Version 4 des Ständers vorhanden.
 
 ## Versionen
 

@@ -34,6 +34,10 @@ assembly "E-Ink-Ständer mit Tasten vorne" {
   use schraube = part("schraube.part")
   joint schraube_weg = prismatic(wandhalter.sicherung, schraube.sitz, same_way: true, limit: 0..60 mm, at: 8 mm)
   fit sicherung = threaded(schraube, wandhalter, pitch: 0.5 mm)
+  // Separates ESP32-Gehäuse, hinter dem Display aufgeschoben; der Ständer funktioniert auch ohne
+  use esp_gehaeuse = part("esp_gehaeuse.part")
+  frame schiene = place(origin: [-60 mm, 39 mm, gehaeuse.fuss], z: [0, 1, 0], x: [1, 0, 0])
+  joint esp_schub = prismatic(schiene, esp_gehaeuse.gleit, same_way: true, limit: 0..70 mm, at: 0 mm)
   // Weg bis zum Knopf; der Knopf selbst gibt danach noch etwa 0.3 mm nach
   use taste_1 = part("b_taste_1.part")
   joint druck_1 = prismatic(gehaeuse.taste, taste_1.sitz, same_way: true, limit: -0.4..0 mm, at: 0 mm)

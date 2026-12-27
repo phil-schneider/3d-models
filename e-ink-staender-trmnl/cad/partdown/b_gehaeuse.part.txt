@@ -123,6 +123,18 @@ part "Gehäuse, Weiss" {
   // Kleine Mulde innen zeigt die Mitte zum Anbohren
   sketch koerner_plan on xy(fuss - haut + 0.3 mm) { mitte = circle(d: 1.6 mm, center: [79 mm, 38 mm]) }
   koernung = cut(koerner_plan, depth: 0.6 mm)
+  // Schwalbenschwanz-Schiene: das ESP32-Gehäuse wird hinter dem Display von hinten aufgeschoben
+  // why: läuft in Druckrichtung, darum braucht sie mit der Front nach unten keine Stützen
+  sketch schiene_plan on xz(-53.15 mm) { schiene = polygon([[-66 mm, fuss - 0.5 mm], [-66 mm, fuss + 0.5 mm], [-67.2 mm, fuss + 1.4 mm], [-67.2 mm, fuss + 2 mm], [-52.8 mm, fuss + 2 mm], [-52.8 mm, fuss + 1.4 mm], [-54 mm, fuss + 0.5 mm], [-54 mm, fuss - 0.5 mm]]) }
+  schiene = extrude(schiene_plan, 32.15 mm)
+  // Flacher Anlauf, damit das untere Ende beim Druck nicht in der Luft beginnt
+  sketch anlauf_plan on yz(-70 mm) { weg = polygon([[20 mm, fuss], [21 mm, fuss], [24.8 mm, fuss + 2.1 mm], [24.8 mm, fuss + 3 mm], [20 mm, fuss + 3 mm]]) }
+  schienenanlauf = cut(anlauf_plan, from: -20 mm, depth: 20 mm)
+  // Kerbe, in die der Federarm des ESP32-Gehäuses klickt, und schräge Ecken zum Einfädeln
+  sketch kerbe_plan on xy(fuss + 2.5 mm) { kerbe = polygon([[-66 mm, 35.6 mm], [-66 mm, 36 mm], [-67.5 mm, 37.8 mm], [-67.5 mm, 33.8 mm]])
+    ecke_l = polygon([[-67.5 mm, 51.4 mm], [-67.5 mm, 53.5 mm], [-65.4 mm, 53.5 mm]])
+    ecke_r = polygon([[-52.5 mm, 51.4 mm], [-52.5 mm, 53.5 mm], [-54.6 mm, 53.5 mm]]) }
+  schienenkerbe = cut(kerbe_plan, depth: 2.5 mm)
   // Ausschnitt rechts, hinten offen: hier sitzt der seitliche Kabelausgang der Wanne
   sketch seite_plan on xz(-52 mm) { ausschnitt = polygon([[86 mm, 3 mm], [86.4 mm, 3 mm], [90 mm, 5.25 mm], [90 mm, 17.5 mm], [86 mm, 17.5 mm]]) }
   seitenausschnitt = cut(seite_plan, depth: 25 mm)

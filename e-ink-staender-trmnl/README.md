@@ -5,7 +5,7 @@ Tasten sitzen vorne unter dem Bild und drücken über Stössel direkt auf die Kn
 nichts gelötet werden. Der Strom kommt hinten oder seitlich heraus. Mit dem optionalen Halter lässt sich
 derselbe Ständer auch an die Wand hängen.
 
-> **Stand v3: noch nicht gedruckt.** Die Masse von Platine und Akku sind mit dem Messschieber gemessen,
+> **Stand v4: noch nicht gedruckt.** Die Masse von Platine und Akku sind mit dem Messschieber gemessen,
 > Passungen und Rastkräfte sind aber nur gerechnet.
 
 ![Vorschau](bilder/vorschau.png)
@@ -21,6 +21,8 @@ derselbe Ständer auch an die Wand hängen.
   die andere Öffnung.
 - **Antenne:** Zwei Felder für die Klebeantenne sind im Boden eingraviert. Für eine SMA-Stabantenne ist
   oben auf dem Fuss ein Loch vorbereitet (siehe [Antenne](#antenne)).
+- **Schiene:** Hinter dem Display sitzt auf dem Fuss eine 2 mm hohe Schwalbenschwanz-Schiene für das separate
+  [Gehäuse des ESP32 D1 Mini](../esp32-d1-mini-gehaeuse/). Der Ständer funktioniert auch ohne.
 - **Akku:** Das Fach ist vorhanden, der Akku ist bei Betrieb am Kabel nicht nötig.
 
 ## Dateien
@@ -45,12 +47,14 @@ Bambu Lab P2S, 0,2 mm Schichthöhe, 3 Wände, 20 % Füllung, zusammen rund 152 g
 
 | Bambu-Datei | Inhalt | Filament |
 |---|---|---|
-| `e-ink-staender_P2S_v3_platte1_weiss.3mf` | Gehäuse, Bodenwanne, Buchsenhalter | PLA Basic Jade-Weiss |
+| `e-ink-staender_P2S_v4_platte1_weiss.3mf` | Gehäuse, Bodenwanne, Buchsenhalter | PLA Basic Jade-Weiss |
 | `e-ink-staender_P2S_v2_platte2_weiss.3mf` | Rückwand, Blinddeckel | PLA Basic Jade-Weiss |
 | `e-ink-staender_P2S_v2_platte3_grau.3mf` | äussere Tasten, mit Stützen | PLA Basic Grau |
 | `e-ink-staender_P2S_v2_platte4_eisblau.3mf` | mittlere Taste | PLA Matte Eisblau |
 
-Die Platten 2 bis 4 sind seit v2 unverändert.
+Die Platten 2 bis 4 sind seit v2 unverändert. Die Datei von Platte 1 ist ein vollständiges Bambu-Studio-Projekt
+(P2S mit 0,4-mm-Düse, PLA Basic, Textured PEI), aber noch nicht in Bambu Studio geöffnet. Bei den Platten 2 bis 4
+Drucker, Filament und Druckplatte selbst wählen.
 
 Empfohlene Reihenfolge: zuerst Platten 1, 3 und 4 drucken und mit eingelegter Platine prüfen, ob die Wanne
 einrastet und alle drei Tasten klicken. Erst danach Platte 2 drucken und das Display einbauen.
@@ -109,6 +113,11 @@ Den Halter an die Wand schrauben, den Ständer gerade auf die beiden Zapfen schi
 M3-Schraube von unten durch das Loch im Boden eindrehen. Nur handfest anziehen, sie schneidet sich ihr
 Gewinde selbst. An der Wand geht nur der seitliche Kabelausgang. Das Display schaut 15° nach oben.
 
+## ESP32-Gehäuse aufschieben
+
+Das ESP32-Gehäuse von hinten auf die Schiene schieben, bis es einrastet, zum Lösen nach hinten abziehen. An der
+Wand muss es aufgeschoben werden, bevor der Ständer eingehängt wird, danach fehlt hinten der Platz.
+
 ## Gemessene Masse
 
 Platine „XIAO ePaper Display Board Exxx“, V1.0:
@@ -127,6 +136,7 @@ Knöpfe und passen möglicherweise nicht.
 
 ## Versionen
 
+- **v4:** Schiene für das Gehäuse des ESP32 D1 Mini (nur das Gehäuse geändert)
 - **v3:** zwei Felder für die Klebeantenne, vorbereitetes Loch für eine SMA-Stabantenne (nur Platte 1 geändert)
 - **v2:** an die gemessene Platine angepasst (Stössel länger, Platinensitz enger)
 - **v1:** erste Druckdateien mit Massen aus Fotos, überholt und nicht abgelegt

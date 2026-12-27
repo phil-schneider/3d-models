@@ -1,0 +1,45 @@
+partdown 3
+part "ESP32-Gehäuse (eigener Entwurf)" {
+  bought
+  designation "ESP32-Gehäuse, eigene Druckdatei"
+  material "PLA"
+  color "#e4e6e2"
+  mass 35 g
+  // rough: Stellvertreter für das separate ESP32-Gehäuse, innen massiv; Nut und Federarm wie im Original
+  param breite = 44.6 mm in 40..50 mm "Länge"
+  param tiefe = 37.1 mm in 34..42 mm "Breite"
+  param hoehe = 18 mm in 16..26 mm "Höhe"
+  sketch plan on xy { outline = rect(breite, tiefe, corner: 4 mm) }
+  koerper = extrude(plan, hoehe)
+  kante_oben = chamfer(edges(koerper.top, koerper.sides), 1.2 mm)
+  kante_unten = chamfer(edges(koerper.bottom, koerper.sides), 1.2 mm)
+  // Nut für die Schiene, hinten geschlossen als Anschlag
+  sketch nut_plan on xz(-14.5 mm) {
+    halb = polygon([[-0.01 mm, -1 mm], [6.55 mm, -1 mm], [6.55 mm, 0], [6.25 mm, 0.3 mm], [7.45 mm, 1.2 mm], [7.45 mm, 2.4 mm], [-0.01 mm, 2.4 mm]])
+    outline = halb + mirror(halb, across: y)
+  }
+  nut = cut(nut_plan, from: -40 mm, depth: 80 mm)
+  sketch anschlag_plan on xy { anschlag = rect(18 mm, 3 mm, center: [0, 16 mm]) }
+  anschlag = extrude(anschlag_plan, 3 mm)
+  // Fenster mit Federarm, dessen Nase in die Kerbe der Schiene klickt
+  sketch feder_plan on xy {
+    fenster = rect(4.55 mm, 16.2 mm, center: [-8.525 mm, 1.9 mm])
+    arm = rect(2 mm, 16 mm, center: [-8.6 mm, 3 mm])
+    nase = polygon([[-7.7 mm, -5 mm], [-7.6 mm, -5 mm], [-6.6 mm, -3.8 mm], [-6.6 mm, -2.6 mm], [-7.6 mm, -1.4 mm], [-7.7 mm, -1.4 mm]])
+    outline = fenster - arm - nase
+  }
+  feder = cut(feder_plan, from: -3.6 mm, depth: 4.6 mm)
+  // Trennfuge der beiden Schalen
+  sketch fuge_plan on xy(8.9 mm) {
+    aussen = rect(breite + 2 mm, tiefe + 2 mm, corner: 4 mm)
+    innen = rect(breite - 0.6 mm, tiefe - 0.6 mm, corner: 3.7 mm)
+    outline = aussen - innen
+  }
+  fuge = cut(fuge_plan, depth: 0.4 mm)
+  // USB-Öffnung, zeigt zur Seite
+  sketch usb_plan on yz(breite / 2 - 1.4 mm) { mulde = rect(12.4 mm, 8 mm, center: [0, 8.75 mm], corner: 2 mm) }
+  mulde = cut(usb_plan, from: -5 mm, depth: 5 mm)
+  sketch usb_loch_plan on yz(breite / 2 - 6 mm) { loch = rect(9.2 mm, 3.9 mm, center: [0, 8.75 mm], corner: 0.8 mm) }
+  usb_loch = cut(usb_loch_plan, from: -10 mm, depth: 10 mm)
+  frame gleit = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}
