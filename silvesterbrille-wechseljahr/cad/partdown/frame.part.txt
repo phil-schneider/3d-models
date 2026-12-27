@@ -1,0 +1,89 @@
+partdown 3
+part "Brillenfront" {
+  material "PLA"
+  color "#1b1b1d"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "front")
+  or made by print(process: "SLS", walls: 3, infill: 30), material "PA12"
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+  param thick = 3.2 mm in 2.8..4 mm "Dicke der Front"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlagen"
+  param slot_gap = 0.2 mm in 0.1..0.35 mm "Spiel der Schwalbenschwänze je Seite"
+  param pin_d = 1.9 mm in 1.75..2.2 mm "Bohrung für Filamentstift"
+
+  // Schwarze Front mit Gläsern, Steg, Trägerleiste und Sternplatten
+  sketch front_plan on xz {
+    bowl = path([-2.5 mm, 0], line([2.5 mm, 0]), arc([23 mm, 25 mm], through: [16 mm, 8.5 mm]), arc([21 mm, 45 mm], through: [23 mm, 35.5 mm]), line([-21 mm, 45 mm]), arc([-23 mm, 25 mm], through: [-23 mm, 35.5 mm]), arc([-2.5 mm, 0], through: [-16 mm, 8.5 mm]))
+    above = polygon([[-40 mm, 7 mm], [-12 mm, 11.7 mm], [0, 15.4 mm], [12 mm, 15.4 mm], [40 mm, 22 mm], [40 mm, 80 mm], [-40 mm, 80 mm]])
+    star = polygon(plot(i, from: 0, to: 9, count: 10, at: [9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * sin(i * 36 deg), 9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * cos(i * 36 deg)]), corner: 1.2 mm)
+    stand = slot(from: [0, 3 mm], to: [0, -19 mm], width: 7.4 mm) + slot(from: [-13 mm, -19.5 mm], to: [13 mm, -19.5 mm], width: 7.4 mm) + circle(d: 10.8 mm, center: [0, -7 mm])
+    glass = move(turn(offset(bowl, 2 mm) + stand, -12 deg), by: [-40.1 mm, -26.4 mm])
+    arm = rect(26 mm, 11 mm, center: [-62 mm, 8 mm])
+    pod = move(circle(r: 8.6 mm) + offset(star, 1.8 mm), by: [-span / 2 - 2.9 mm, 8 mm])
+    half = glass + arm + pod
+    bridge = rect(30 mm, 24 mm, center: [0, 16 mm]) - circle(d: 19 mm, center: [0, 1 mm])
+    brow = rect(92 mm, 24 mm, center: [0, 28 mm], corner: 3 mm) + rect(20 mm, 14 mm, center: [0, 37 mm], corner: 2 mm)
+    view = move(turn(offset(bowl, -2.4 mm) & above, -12 deg), by: [-40.1 mm, -26.4 mm])
+    outline = round(half + mirror(half, across: y) + bridge + brow, 1.2 mm) - view - mirror(view, across: y)
+  }
+  front = extrude(front_plan, thick)
+  // Weiche Kanten auf der Gesichtsseite, vor allem an der Nase
+  soft_back = chamfer(edges(front.back, front.sides), 0.7 mm)
+
+  // Vertiefungen für die weisse und die gelbe Farbe
+  sketch white_plan on front.front {
+    bowl = path([-2.5 mm, 0], line([2.5 mm, 0]), arc([23 mm, 25 mm], through: [16 mm, 8.5 mm]), arc([21 mm, 45 mm], through: [23 mm, 35.5 mm]), line([-21 mm, 45 mm]), arc([-23 mm, 25 mm], through: [-23 mm, 35.5 mm]), arc([-2.5 mm, 0], through: [-16 mm, 8.5 mm]))
+    rims = move(turn(bowl - offset(bowl, -2.4 mm), -12 deg), by: [-40.1 mm, -26.4 mm])
+    stand = slot(from: [0, 3 mm], to: [0, -19 mm], width: 3.4 mm) + slot(from: [-13 mm, -19.5 mm], to: [13 mm, -19.5 mm], width: 3.4 mm) + circle(d: 6.8 mm, center: [0, -7 mm])
+    stems = move(turn(stand - offset(bowl, -1 mm), -12 deg), by: [-40.1 mm, -26.4 mm])
+    white = rims + stems
+    rays = slot(from: [0, 14 mm], to: [0, 20.5 mm], width: 2 mm) + slot(from: [-4 mm, 13.6 mm], to: [-7.4 mm, 19 mm], width: 1.8 mm) + slot(from: [4 mm, 13.6 mm], to: [7.4 mm, 19 mm], width: 1.8 mm)
+    outline = white + mirror(white, across: y) + rays
+  }
+  white_pocket = cut(white_plan, depth: inlay)
+  sketch gold_plan on front.front {
+    bowl = path([-2.5 mm, 0], line([2.5 mm, 0]), arc([23 mm, 25 mm], through: [16 mm, 8.5 mm]), arc([21 mm, 45 mm], through: [23 mm, 35.5 mm]), line([-21 mm, 45 mm]), arc([-23 mm, 25 mm], through: [-23 mm, 35.5 mm]), arc([-2.5 mm, 0], through: [-16 mm, 8.5 mm]))
+    above = polygon([[-40 mm, 7 mm], [-12 mm, 11.7 mm], [0, 15.4 mm], [12 mm, 15.4 mm], [40 mm, 22 mm], [40 mm, 80 mm], [-40 mm, 80 mm]])
+    star = polygon(plot(i, from: 0, to: 9, count: 10, at: [9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * sin(i * 36 deg), 9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * cos(i * 36 deg)]), corner: 1.2 mm)
+    drops = circle(d: 2.6 mm, center: [-3 mm, 10.5 mm]) + circle(d: 2 mm, center: [5 mm, 12.5 mm]) + circle(d: 1.8 mm, center: [-9 mm, 9 mm]) + circle(d: 2.2 mm, center: [1.5 mm, 7 mm])
+    wine = move(turn(offset(bowl, -2.4 mm) - offset(above, 0.8 mm) - drops, -12 deg), by: [-40.1 mm, -26.4 mm])
+    fizz = circle(d: 2.6 mm, center: [-13 mm, 20 mm]) + circle(d: 2 mm, center: [-18 mm, 21 mm]) + circle(d: 1.6 mm, center: [-22.5 mm, 21.4 mm])
+    badge = move(star, by: [-span / 2 - 2.9 mm, 8 mm])
+    gold = wine + fizz + badge
+    outline = gold + mirror(gold, across: y)
+  }
+  gold_pocket = cut(gold_plan, depth: inlay)
+
+  // Zwei Führungen, in die die Jahreszahl von oben gleitet; hinten breiter als vorn
+  sketch rail_plan on xy(25 mm) {
+    // why: gleiche Schräge wie die Schiene; vorn etwas weiter, weil die erste Druckschicht breiter wird
+    groove = polygon([[-3.8 mm - slot_gap, -thick - 0.2 mm], [3.8 mm + slot_gap, -thick - 0.2 mm], [3.4 mm + slot_gap, -thick + 0.5 mm], [4.85 mm + slot_gap, 0.2 mm], [-4.85 mm - slot_gap, 0.2 mm], [-3.4 mm - slot_gap, -thick + 0.5 mm]])
+    outline = move(groove, by: [-30 mm, 0]) + move(groove, by: [30 mm, 0])
+  }
+  rail_slots = cut(rail_plan, depth: 30 mm, from: -30 mm)
+
+  // Federzunge: zwei Schlitze machen das Mittelstück beweglich
+  sketch slit_plan on xz {
+    slit = slot(from: [-7.2 mm, 25 mm], to: [-7.2 mm, 60 mm], width: 1 mm)
+    catch = rect(9 mm, 3.8 mm, center: [0, 39 mm])
+    outline = slit + mirror(slit, across: y) + catch
+  }
+  tongue_slits = cut(slit_plan)
+  // why: hinten dünner, damit die Zunge weich federt und die Stirn nicht berührt
+  sketch relief_plan on front.back { outline = rect(13.6 mm, 30 mm, center: [0, 40 mm]) }
+  tongue_relief = cut(relief_plan, depth: thick - 1.8 mm)
+
+  // Scharnieraugen; rechts sitzt die Achse tiefer, damit die Bügel übereinander klappen
+  let ax = span / 2
+  let eye = formula(d, is: circle(r: 3.2 mm, center: [0, d]) + rect(6.4 mm, d + 0.5 mm, center: [0, d / 2 - 0.25 mm]))
+  sketch lug_plan on xy(1.8 mm) { outline = move(eye(4.8 mm), by: [-ax, 0]) + move(eye(8.6 mm), by: [ax, 0]) }
+  lower_lugs = extrude(lug_plan, 3.3 mm)
+  upper_lugs = extrude(lug_plan, 3.3 mm, from: 9.1 mm)
+  // Stiftlöcher von oben, unten geschlossen, damit der Stift nicht durchfällt
+  sketch pin_plan on xy(14.2 mm) { outline = circle(d: pin_d, center: [-ax, 4.8 mm]) + circle(d: pin_d, center: [ax, 8.6 mm]) }
+  pin_holes = cut(pin_plan, depth: 11.6 mm)
+
+  frame print_bed = place(front.front, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge_l = place(origin: [-ax, 4.8 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_r = place(origin: [ax, 8.6 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

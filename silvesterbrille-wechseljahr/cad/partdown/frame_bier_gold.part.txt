@@ -1,0 +1,25 @@
+partdown 3
+part "Bier und Sterne" {
+  material "PLA"
+  color "#f2b61f"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "front_bier")
+  or made by print(process: "SLS", walls: 3, infill: 30), material "PA12"
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+  param thick = 3.2 mm in 2.8..4 mm "Dicke der Front"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlagen"
+
+  // Farbeinlage, bündig mit der Vorderseite
+  sketch inlay_plan on xz(thick - inlay) {
+    mug = polygon([[-18.5 mm, -7 mm], [18.5 mm, -7 mm], [23 mm, 45 mm], [-23 mm, 45 mm]], corner: 3 mm)
+    foam = circle(r: 5.5 mm, center: [-19.5 mm, 42 mm]) + circle(r: 6 mm, center: [-10 mm, 43.5 mm]) + circle(r: 6.5 mm, center: [0, 42.5 mm]) + circle(r: 6 mm, center: [10 mm, 43.5 mm]) + circle(r: 5.5 mm, center: [18.5 mm, 42 mm]) + rect(38 mm, 5 mm, center: [0, 42 mm]) + slot(from: [-20.5 mm, 40 mm], to: [-20 mm, 30 mm], width: 5 mm)
+    window = polygon([[-14.5 mm, 13 mm], [14.5 mm, 13 mm], [16 mm, 55 mm], [-16 mm, 55 mm]], corner: 2 mm) - offset(foam, 1.2 mm)
+    star = polygon(plot(i, from: 0, to: 9, count: 10, at: [9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * sin(i * 36 deg), 9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * cos(i * 36 deg)]), corner: 1.2 mm)
+    fizz = circle(d: 2.6 mm, center: [-13 mm, 20 mm]) + circle(d: 2 mm, center: [-18 mm, 21 mm]) + circle(d: 1.6 mm, center: [-22.5 mm, 21.4 mm])
+    badge = move(star, by: [-span / 2 - 2.9 mm, 8 mm])
+    ribs = slot(from: [-9 mm, 0], to: [-9 mm, 7.5 mm], width: 2.2 mm) + slot(from: [0, 0], to: [0, 7.5 mm], width: 2.2 mm) + slot(from: [9 mm, 0], to: [9 mm, 7.5 mm], width: 2.2 mm)
+    part_half = move(turn(offset(mug, -2.4 mm) - offset(window, 0.8 mm) - offset(foam, 0.8 mm) - ribs, -12 deg), by: [-40.1 mm, -26.4 mm]) + fizz + badge
+    outline = part_half + mirror(part_half, across: y)
+  }
+  layer = extrude(inlay_plan, inlay)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

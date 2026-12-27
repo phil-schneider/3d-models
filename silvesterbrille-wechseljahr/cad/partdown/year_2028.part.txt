@@ -1,0 +1,34 @@
+partdown 3
+part "Jahreszahl 2028" {
+  material "PLA"
+  color "#1b1b1d"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "jahr_2028")
+  or made by print(process: "SLS", walls: 3, infill: 25), material "PA12"
+  param plate = 3 mm in 2.4..4 mm "Dicke der Jahreszahl"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlage"
+
+  // Schwarze Platte rund um die Ziffern, mit Leiste unten
+  sketch plate_plan on xz(3.4 mm) {
+    base = rect(104 mm, 17 mm, center: [0, 32.3 mm], corner: 4 mm) + rect(26 mm, 22 mm, center: [0, 36 mm]) + rect(5 mm, 22 mm, center: [-13.8 mm, 48 mm])
+    outline = round(offset(move(turn(text("2", height: 27 mm, stroke: 5.2 mm, align: center), 7 deg), by: [-41 mm, 31 mm]) + move(turn(text("0", height: 27 mm, stroke: 5.2 mm, align: center), 2.5 deg), by: [-13.8 mm, 34.2 mm]) + move(turn(text("2", height: 27 mm, stroke: 5.2 mm, align: center), -2.5 deg), by: [13.8 mm, 34.2 mm]) + move(turn(text("8", height: 27 mm, stroke: 5.2 mm, align: center), -7 deg), by: [41 mm, 31 mm]), 3.6 mm) + base, 1.5 mm)
+  }
+  plate_body = extrude(plate_plan, plate)
+  sketch digit_plan on plate_body.front { outline = offset(move(turn(text("2", height: 27 mm, stroke: 5.2 mm, align: center), 7 deg), by: [-41 mm, 31 mm]) + move(turn(text("0", height: 27 mm, stroke: 5.2 mm, align: center), 2.5 deg), by: [-13.8 mm, 34.2 mm]) + move(turn(text("2", height: 27 mm, stroke: 5.2 mm, align: center), -2.5 deg), by: [13.8 mm, 34.2 mm]) + move(turn(text("8", height: 27 mm, stroke: 5.2 mm, align: center), -7 deg), by: [41 mm, 31 mm]), 0.6 mm) }
+  digit_pocket = cut(digit_plan, depth: inlay)
+
+  // Zwei Schwalbenschwanz-Schienen, hinten breiter: halten nach vorn, geben nach oben frei
+  sketch rail_plan on xy(25.1 mm) {
+    rail = polygon([[-3 mm, -3.5 mm], [3 mm, -3.5 mm], [4.6 mm, -0.3 mm], [-4.6 mm, -0.3 mm]])
+    outline = move(rail, by: [-30 mm, 0]) + move(rail, by: [30 mm, 0])
+  }
+  rails = extrude(rail_plan, 14.6 mm)
+  // Einführschräge am unteren Ende
+  lead_in = chamfer(edges(rails.start, rails.sides), 0.8 mm)
+
+  // Rastnocken, der in das Fenster der Federzunge klickt
+  sketch bump_plan on yz(-3.5 mm) { outline = polygon([[-3.5 mm, 37.4 mm], [-2.3 mm, 38.8 mm], [-2.3 mm, 39.2 mm], [-3.5 mm, 40.6 mm]]) }
+  bump = extrude(bump_plan, 7 mm)
+
+  frame print_bed = place(plate_body.front, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

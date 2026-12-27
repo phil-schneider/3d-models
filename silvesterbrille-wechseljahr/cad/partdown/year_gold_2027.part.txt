@@ -1,0 +1,14 @@
+partdown 3
+part "Ziffern 2027" {
+  material "PLA"
+  color "#f2b61f"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "jahr_2027")
+  or made by print(process: "SLS", walls: 3, infill: 25), material "PA12"
+  param plate = 3 mm in 2.4..4 mm "Dicke der Jahreszahl"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlage"
+
+  // Ziffern bündig mit der Vorderseite
+  sketch digit_plan on xz(3.4 mm + plate - inlay) { outline = offset(move(turn(text("2", height: 27 mm, stroke: 5.2 mm, align: center), 7 deg), by: [-41 mm, 31 mm]) + move(turn(text("0", height: 27 mm, stroke: 5.2 mm, align: center), 2.5 deg), by: [-13.8 mm, 34.2 mm]) + move(turn(text("2", height: 27 mm, stroke: 5.2 mm, align: center), -2.5 deg), by: [13.8 mm, 34.2 mm]) + move(turn(text("7", height: 27 mm, stroke: 5.2 mm, align: center), -7 deg), by: [41 mm, 31 mm]), 0.6 mm) }
+  digits = extrude(digit_plan, inlay)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

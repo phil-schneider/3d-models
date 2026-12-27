@@ -1,0 +1,22 @@
+partdown 3
+part "Schaum und Krug" {
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "front_bier")
+  or made by print(process: "SLS", walls: 3, infill: 30), material "PA12"
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+  param thick = 3.2 mm in 2.8..4 mm "Dicke der Front"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlagen"
+
+  // Farbeinlage, bündig mit der Vorderseite
+  sketch inlay_plan on xz(thick - inlay) {
+    mug = polygon([[-18.5 mm, -7 mm], [18.5 mm, -7 mm], [23 mm, 45 mm], [-23 mm, 45 mm]], corner: 3 mm)
+    foam = circle(r: 5.5 mm, center: [-19.5 mm, 42 mm]) + circle(r: 6 mm, center: [-10 mm, 43.5 mm]) + circle(r: 6.5 mm, center: [0, 42.5 mm]) + circle(r: 6 mm, center: [10 mm, 43.5 mm]) + circle(r: 5.5 mm, center: [18.5 mm, 42 mm]) + rect(38 mm, 5 mm, center: [0, 42 mm]) + slot(from: [-20.5 mm, 40 mm], to: [-20 mm, 30 mm], width: 5 mm)
+    grip = rect(18 mm, 25 mm, center: [-21 mm, 7.5 mm], corner: 7 mm)
+    rays = slot(from: [0, 14 mm], to: [0, 20.5 mm], width: 2 mm) + slot(from: [-4 mm, 13.6 mm], to: [-7.4 mm, 19 mm], width: 1.8 mm) + slot(from: [4 mm, 13.6 mm], to: [7.4 mm, 19 mm], width: 1.8 mm)
+    part_half = move(turn(mug - offset(mug, -2.4 mm) + foam + (grip - offset(grip, -3.2 mm) - offset(mug, -1 mm)), -12 deg), by: [-40.1 mm, -26.4 mm])
+    outline = part_half + mirror(part_half, across: y) + rays
+  }
+  layer = extrude(inlay_plan, inlay)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

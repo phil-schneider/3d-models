@@ -1,0 +1,12 @@
+partdown 3
+part "Schriftzug rechts" {
+  material "PLA"
+  color "#f2b61f"
+  made by print(walls: 3, infill: 40, multicolor: true, piece: "buegel_r")
+  or made by print(process: "SLS", walls: 3, infill: 40), material "PA12"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Schrift"
+  // Schrift bündig mit der Aussenseite
+  sketch word_plan on yz(3 mm - inlay) { outline = text("GUTEN RUTSCH", height: 6.2 mm, font: bold, at: [46 mm, -3.1 mm], align: center) }
+  word = extrude(word_plan, inlay)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,46 @@
+partdown 3
+assembly "Silvesterbrille mit Wechseljahr" {
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+
+  // Front aus drei Farben, ein Druck
+  use front = part("frame.part", span: span)
+  use front_white = part("frame_white.part", span: span)
+  use front_gold = part("frame_gold.part", span: span)
+  joint white_in = fixed(front.origin, front_white.origin, same_way: true)
+  joint gold_in = fixed(front.origin, front_gold.origin, same_way: true)
+
+  // Aufgesteckte Jahreszahl: nach oben herausziehen
+  use year = part("year_2028.part")
+  use digits = part("year_gold_2028.part")
+  joint swap = prismatic(front.origin, year.origin, same_way: true, limit: 0..20 mm, at: 0 mm)
+
+  // Zweite Jahreszahl zum Wechseln, liegt daneben
+  use spare = part("year_2027.part")
+  use spare_digits = part("year_gold_2027.part")
+  joint spare_rest = fixed(front.origin, spare.origin, same_way: true, offset_a: place(origin: [0, 0, 75 mm], z: [0, 0, 1]))
+
+  joint digits_in = fixed(year.origin, digits.origin, same_way: true)
+  joint spare_in = fixed(spare.origin, spare_digits.origin, same_way: true)
+
+  // Bügel, klappen nach innen
+  use temple_right = part("temple_r.part")
+  use text_right = part("temple_r_gold.part")
+  use temple_left = part("temple_l.part")
+  use text_left = part("temple_l_gold.part")
+  joint fold_right = revolute(front.hinge_r, temple_right.pin, same_way: true, limit: 0..90 deg, at: 0 deg)
+  joint fold_left = revolute(front.hinge_l, temple_left.pin, same_way: true, limit: -90..0 deg, at: 0 deg)
+  joint word_right = fixed(temple_right.pin, text_right.pin, same_way: true)
+  joint word_left = fixed(temple_left.pin, text_left.pin, same_way: true)
+
+  // Bier- und Spritzversion daneben; jede Jahreszahl passt auf alle drei
+  use bier = assembly("bier.asm", span: span)
+  use spritz = assembly("spritz.asm", span: span)
+  joint bier_place = fixed(front.origin, bier.front.origin, same_way: true, offset_a: place(origin: [-195 mm, 0, 0], z: [0, 0, 1]))
+  joint spritz_place = fixed(front.origin, spritz.front.origin, same_way: true, offset_a: place(origin: [195 mm, 0, 0], z: [0, 0, 1]))
+
+  // Scharnierstifte aus Filament
+  use pin_right = part("pin.part")
+  use pin_left = part("pin.part")
+  joint axle_right = fixed(front.hinge_r, pin_right.mid, same_way: true)
+  joint axle_left = fixed(front.hinge_l, pin_left.mid, same_way: true)
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Scharnierstift" {
+  // why: ein Stück 1,75-mm-Filament reicht als Achse, kein Metall nötig
+  material "PLA"
+  color "#1b1b1d"
+  bought
+  designation "PLA-Filament 1,75 mm, 11 mm lang"
+  sketch plan on xy(-5.4 mm) { outline = circle(d: 1.75 mm) }
+  rod = extrude(plan, 11 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

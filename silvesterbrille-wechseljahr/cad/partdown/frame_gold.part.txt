@@ -1,0 +1,25 @@
+partdown 3
+part "Sekt und Sterne" {
+  material "PLA"
+  color "#f2b61f"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "front")
+  or made by print(process: "SLS", walls: 3, infill: 30), material "PA12"
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+  param thick = 3.2 mm in 2.8..4 mm "Dicke der Front"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlagen"
+
+  // Farbeinlage, bündig mit der Vorderseite
+  sketch inlay_plan on xz(thick - inlay) {
+    bowl = path([-2.5 mm, 0], line([2.5 mm, 0]), arc([23 mm, 25 mm], through: [16 mm, 8.5 mm]), arc([21 mm, 45 mm], through: [23 mm, 35.5 mm]), line([-21 mm, 45 mm]), arc([-23 mm, 25 mm], through: [-23 mm, 35.5 mm]), arc([-2.5 mm, 0], through: [-16 mm, 8.5 mm]))
+    above = polygon([[-40 mm, 7 mm], [-12 mm, 11.7 mm], [0, 15.4 mm], [12 mm, 15.4 mm], [40 mm, 22 mm], [40 mm, 80 mm], [-40 mm, 80 mm]])
+    star = polygon(plot(i, from: 0, to: 9, count: 10, at: [9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * sin(i * 36 deg), 9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * cos(i * 36 deg)]), corner: 1.2 mm)
+    drops = circle(d: 2.6 mm, center: [-3 mm, 10.5 mm]) + circle(d: 2 mm, center: [5 mm, 12.5 mm]) + circle(d: 1.8 mm, center: [-9 mm, 9 mm]) + circle(d: 2.2 mm, center: [1.5 mm, 7 mm])
+    wine = move(turn(offset(bowl, -2.4 mm) - offset(above, 0.8 mm) - drops, -12 deg), by: [-40.1 mm, -26.4 mm])
+    fizz = circle(d: 2.6 mm, center: [-13 mm, 20 mm]) + circle(d: 2 mm, center: [-18 mm, 21 mm]) + circle(d: 1.6 mm, center: [-22.5 mm, 21.4 mm])
+    badge = move(star, by: [-span / 2 - 2.9 mm, 8 mm])
+    gold = wine + fizz + badge
+    outline = gold + mirror(gold, across: y)
+  }
+  layer = extrude(inlay_plan, inlay)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

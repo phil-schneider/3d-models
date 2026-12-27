@@ -1,0 +1,21 @@
+partdown 3
+part "Sterne und Perlen" {
+  material "PLA"
+  color "#f2b61f"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "front_spritz")
+  or made by print(process: "SLS", walls: 3, infill: 30), material "PA12"
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+  param thick = 3.2 mm in 2.8..4 mm "Dicke der Front"
+  param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlagen"
+
+  // Farbeinlage, bündig mit der Vorderseite
+  sketch inlay_plan on xz(thick - inlay) {
+    star = polygon(plot(i, from: 0, to: 9, count: 10, at: [9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * sin(i * 36 deg), 9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * cos(i * 36 deg)]), corner: 1.2 mm)
+    fizz = circle(d: 2.6 mm, center: [-13 mm, 20 mm]) + circle(d: 2 mm, center: [-18 mm, 21 mm]) + circle(d: 1.6 mm, center: [-22.5 mm, 21.4 mm])
+    badge = move(star, by: [-span / 2 - 2.9 mm, 8 mm])
+    part_half = fizz + badge
+    outline = part_half + mirror(part_half, across: y)
+  }
+  layer = extrude(inlay_plan, inlay)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
