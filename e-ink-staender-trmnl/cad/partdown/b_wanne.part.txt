@@ -70,11 +70,15 @@ part "Bodenwanne, Weiss" {
   sketch schalter_plan on boden.bottom { schalter = rect(12 mm, 8 mm, center: [27.8 mm, -17 mm], corner: 2 mm) }
   schalter = cut(schalter_plan, depth: 3 mm)
   // Rippe hält den Akku von der Platine fern
-  sketch rippe_plan on boden.top { rippe = rect(1.4 mm, 30 mm, center: [-44.2 mm, 40 mm]) }
+  // why: Lücke lässt das dünne Antennenkabel zum Akkufach durch, neben Niederhalter und Akkustecker
+  sketch rippe_plan on boden.top { rippe = rect(1.4 mm, 30 mm, center: [-44.2 mm, 40 mm]) - rect(3 mm, 4 mm, center: [-44.2 mm, 41 mm]) }
   akku_rippe = extrude(rippe_plan, 5 mm)
-  // Flaches Feld für die aufgeklebte WLAN-Antenne, weit weg vom Akku
-  sketch antenne_plan on boden.top { rahmen = rect(45 mm, 25 mm, center: [63 mm, 27 mm], corner: 2 mm) - rect(43 mm, 23 mm, center: [63 mm, 27 mm], corner: 1 mm) }
-  antennenfeld = extrude(antenne_plan, 0.6 mm)
+  // Platz A für die Klebeantenne im leeren Akkufach; vertieft, damit der Akku weiter passt
+  sketch antenne_a_plan on boden.top { linie = rect(23 mm, 43 mm, center: [-58.5 mm, 41 mm], corner: 2 mm) - rect(21.4 mm, 41.4 mm, center: [-58.5 mm, 41 mm], corner: 1.2 mm) }
+  antennenfeld_a = cut(antenne_a_plan, depth: 0.4 mm)
+  // Platz B hinter der Platine, wenn der Akku eingebaut ist
+  sketch antenne_b_plan on boden.top { linie = rect(36 mm, 20 mm, center: [-17.5 mm, 65 mm], corner: 2 mm) - rect(34.4 mm, 18.4 mm, center: [-17.5 mm, 65 mm], corner: 1.2 mm) }
+  antennenfeld_b = cut(antenne_b_plan, depth: 0.4 mm)
   // Federzunge im Boden: Taster drücken, Wanne herausziehen
   sketch schlitz_plan on boden.top { schlitze = rect(1 mm, 50.6 mm, center: [2.5 mm, 49.3 mm]) + rect(1 mm, 50.6 mm, center: [25.5 mm, 49.3 mm]) + rect(24 mm, 1 mm, center: [14 mm, 74.1 mm]) }
   schlitze = cut(schlitz_plan)

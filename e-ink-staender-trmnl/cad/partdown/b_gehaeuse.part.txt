@@ -20,6 +20,8 @@ part "Gehäuse, Weiss" {
   // Rand unter dem Bild nach der Zeichnung des Displayherstellers
   param rand_unten = 9.8 mm in 3..12 mm "Displayrand unter dem Bild"
   param taste_h = 12.5 mm in 12..14 mm "Tastenhöhe über der Unterkante"
+  // Zum Durchdrücken oder Aufbohren; 0.8 mm sind zwei Druckbahnen
+  param haut = 0.8 mm in 0.4..1.2 mm "Haut über dem Antennenloch"
   let c = cos(lean)
   let s = sin(lean)
   let fach_u = 20 mm
@@ -115,6 +117,12 @@ part "Gehäuse, Weiss" {
   // Durch dieses Loch sichert eine Schraube von unten den Zapfen des Wandhalters
   sketch sicherung_plan on xy(12.5 mm) { loch = circle(d: 3.4 mm, center: [47.3 mm, 62 mm]) }
   sicherungsloch = cut(sicherung_plan, depth: 2.5 mm)
+  // Vorbereitetes Loch für die SMA-Buchse einer Stabantenne, aussen verschlossen
+  sketch antenne_plan on xy(fuss - haut) { loch = circle(d: 6.5 mm, center: [79 mm, 38 mm]) }
+  antennenloch = cut(antenne_plan, depth: 1.6 mm)
+  // Kleine Mulde innen zeigt die Mitte zum Anbohren
+  sketch koerner_plan on xy(fuss - haut + 0.3 mm) { mitte = circle(d: 1.6 mm, center: [79 mm, 38 mm]) }
+  koernung = cut(koerner_plan, depth: 0.6 mm)
   // Ausschnitt rechts, hinten offen: hier sitzt der seitliche Kabelausgang der Wanne
   sketch seite_plan on xz(-52 mm) { ausschnitt = polygon([[86 mm, 3 mm], [86.4 mm, 3 mm], [90 mm, 5.25 mm], [90 mm, 17.5 mm], [86 mm, 17.5 mm]]) }
   seitenausschnitt = cut(seite_plan, depth: 25 mm)
