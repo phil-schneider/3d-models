@@ -29,7 +29,7 @@ hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben läs
 | Datei | Inhalt | Stützen |
 |---|---|---|
 | `bambu/esp32-d1-mini-gehaeuse_P2S_v3.3mf` | Bambu-Studio-Projekt mit beiden Schalen | nein |
-| `probedruck/passprobe_schiene_P2S_v2.3mf` | Passprobe, nur Schiene und Nut | nein |
+| `probedruck/passprobe_schiene_P2S_v3.3mf` | Passprobe, nur Schiene und Nut | nein |
 | `stl/schale.stl` | Unterschale | nein |
 | `stl/deckel.stl` | Oberschale | nein |
 | `cad/esp32-d1-mini-gehaeuse.step` | ganzes Modell für andere CAD-Programme | |
@@ -45,7 +45,7 @@ Aussenfläche auf dem Druckbett. Das Projekt enthält Drucker (0,4-mm-Düse), Fi
 Das Projekt ist aus den offiziellen Bambu-Profilen erzeugt und noch nicht in Bambu Studio geöffnet. Für einen warmen oder sonnigen Platz ist PETG besser, denn das Gehäuse hat keine
 Lüftungsschlitze.
 
-Soll das Gehäuse auf den E-Ink-Ständer, zuerst die Passprobe drucken (etwa 7 g, die Schiene steht hochkant, der
+Soll das Gehäuse auf den E-Ink-Ständer, zuerst die Passprobe drucken (etwa 2 g, die Schiene steht hochkant, der
 Brim ist eingestellt). Klemmt oder wackelt sie, in `schale.part` die Werte `rail_gap` (Spiel, 0,25 mm pro Seite) und
 `grip` (Rastung, 0,6 mm) anpassen.
 
