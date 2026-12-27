@@ -7,8 +7,7 @@ der USB-Anschluss, die rote Betriebs-LED soll durch den Deckel schimmern.
 Das Gehäuse funktioniert für sich allein. Unten hat es eine Schwalbenschwanz-Nut, mit der es sich auf eine Schiene
 hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben lässt.
 
-> **Stand v4: noch nicht gedruckt.** Das Spiel der Schiene hat im Probedruck gepasst, die Rastung ist danach verstärkt. Nur die Gesamthöhe der Platine ist mit dem Messschieber gemessen. Passungen
-> und Rastkräfte sind gerechnet.
+> **Stand v4: gedruckt** (27.12.2026). Vorher haben Schiene und Rastung in der Passprobe gepasst.
 
 ![Vorschau](bilder/vorschau.png)
 
@@ -30,6 +29,7 @@ hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben läs
 |---|---|---|
 | `bambu/esp32-d1-mini-gehaeuse_P2S_v4.3mf` | Bambu-Studio-Projekt mit beiden Schalen | nein |
 | `probedruck/passprobe_schiene_P2S_v4.3mf` | Passprobe, nur Schiene und Nut | nein |
+| `probedruck/partdown/` | Quelle der Passprobe | |
 | `stl/schale.stl` | Unterschale | nein |
 | `stl/deckel.stl` | Oberschale | nein |
 | `cad/esp32-d1-mini-gehaeuse.step` | ganzes Modell für andere CAD-Programme | |
@@ -42,12 +42,15 @@ hinter dem Display des [E-Ink-Ständers](../e-ink-staender-trmnl/) schieben läs
 Bambu Lab P2S, 0,2 mm Schichthöhe, PLA Basic Jade-Weiss, zusammen rund 13 g. Beide Schalen liegen mit der
 Aussenfläche auf dem Druckbett. Das Projekt enthält Drucker (0,4-mm-Düse), Filament, Platte (Textured PEI),
 3 Wände und 20 % Füllung. Die Decke der Nut ist eine rund 18 mm breite Brücke, Stützen sind dort nicht vorgesehen.
-Das Projekt ist aus den offiziellen Bambu-Profilen erzeugt und noch nicht in Bambu Studio geöffnet. Für einen warmen oder sonnigen Platz ist PETG besser, denn das Gehäuse hat keine
-Lüftungsschlitze.
+Für einen warmen oder
+sonnigen Platz ist PETG besser, denn das Gehäuse hat keine Lüftungsschlitze.
 
 Soll das Gehäuse auf den E-Ink-Ständer, zuerst die Passprobe drucken (etwa 3 g, die Schiene steht hochkant, der
-Brim ist eingestellt). Klemmt oder wackelt sie, in `schale.part` die Werte `rail_gap` (Spiel, 0,25 mm pro Seite) und
+Brim ist eingestellt). Das Plättchen mit der Nase voran an den
+schrägen Ecken der Schiene ansetzen und schieben, bis es klickt. Klemmt oder wackelt sie, in `schale.part` die Werte `rail_gap` (Spiel, 0,25 mm pro Seite) und
 `grip` (Rastung, 0,85 mm) anpassen.
+
+![Teile der Passprobe](bilder/passprobe.png)
 
 **Abweichungen von den allgemeinen Regeln:** PLA statt PETG und Wände unter 3 mm, weil das Gehäuse nur im
 Innenraum steht und klein bleiben soll. Rastverschluss statt Schrauben, keine Dichtung.

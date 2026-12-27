@@ -12,7 +12,7 @@ mit Druckhinweisen, Zukaufteilen und Montage.
 | WLED-Gehäuse SP511E (2 LED-Ausgänge) | Wandgehäuse für den kleinen SP511E mit Kabelraum für JST-Kupplungen, Strom direkt seitlich in die Buchse, beide LED-Kabel unten durch eine Tülle, Deckel weiß mit schwarzer Einlage (Weihnachtsmann-Kopf, 2 Milchkannen-Laternen). Mit dünnem PLA-Probedruck | PETG | [wled-gehaeuse-sp511e-2x-led](wled-gehaeuse-sp511e-2x-led/) |
 | Feller-Blindabdeckung „Klingel links“ | Ersatz-Einsatz 60 × 60 mm für eine Feller EDIZIOdue Blindabdeckung, zweifarbig mit „Klingel“, Pfeil, Glocke, „links“ und schwarzer Doppellinie, Schraubensitz für die Original-Schnappschraube, Quelle in CadQuery | PETG | [feller-blindabdeckung-klingel](feller-blindabdeckung-klingel/) |
 | E-Ink-Ständer TRMNL 7,5" | Stehendes Gehäuse für das Seeed TRMNL 7.5" (OG) DIY Kit mit drei Tasten vorne ohne Löten, Kabel hinten oder seitlich, Schiebe- und Rastverbindungen statt Schrauben, optionaler Wandhalter, Schiene für das ESP32-Gehäuse. Version 4, noch nicht gedruckt | PLA | [e-ink-staender-trmnl](e-ink-staender-trmnl/) |
-| Gehäuse ESP32 D1 Mini | Kleines Klick-Gehäuse ohne Schrauben für den ESP32 D1 Mini (MH-ET LIVE MiniKit) mit Buchsenleisten, nur USB nach aussen, LED schimmert durch den Deckel. Nut unten zum Aufschieben auf den E-Ink-Ständer. Version 4, noch nicht gedruckt | PLA | [esp32-d1-mini-gehaeuse](esp32-d1-mini-gehaeuse/) |
+| Gehäuse ESP32 D1 Mini | Kleines Klick-Gehäuse ohne Schrauben für den ESP32 D1 Mini (MH-ET LIVE MiniKit) mit Buchsenleisten, nur USB nach aussen, LED schimmert durch den Deckel. Nut unten zum Aufschieben auf den E-Ink-Ständer. Version 4, gedruckt | PLA | [esp32-d1-mini-gehaeuse](esp32-d1-mini-gehaeuse/) |
 
 ## Allgemeine Konstruktionsregeln
 

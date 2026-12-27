@@ -1,0 +1,106 @@
+partdown 3
+part "Probe Nut" {
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: board size from published figures and the photo, not measured
+  param board_w = 31.5 mm in 28..35 mm "Platine Breite"
+  param board_l = 39 mm in 36..43 mm "Platine Länge"
+  param board_t = 1.6 mm in 1..2 mm "Platine Dicke"
+  param gap = 0.4 mm in 0.2..1 mm "Luft um die Platine"
+  // rough: about 1.4 mm of the measured 11.48 mm should be solder tips, with 0.8 mm to spare
+  param tails = 2.2 mm in 1.5..12 mm "Platz unter der Platine"
+  param wall = 2.4 mm in 2..3.5 mm "Wandstärke"
+  // why: 2.8 mm groove for the rail on the display stand plus a 1.2 mm floor above it
+  param base_t = 4 mm in 3.8..5 mm "Bodenstärke"
+  // why: 0.2 mm a side jams on some printers when both halves of the slide are printed
+  param rail_gap = 0.25 mm in 0.1..0.4 mm "Spiel an der Schiene"
+  param grip = 0.85 mm in 0.3..1 mm "Rastung an der Schiene"
+  param slack = 0.2 mm in 0..0.3 mm "Spiel im Falz"
+  param click = 0.45 mm in 0.2..0.6 mm "Höhe der Rastnase"
+
+  let in_w = board_w + 2 * gap
+  let in_l = board_l + 2 * gap
+  let out_w = in_w + 2 * wall
+  let out_l = in_l + 2 * wall
+  let board_z = base_t + tails
+  let board_top = board_z + board_t
+  // why: the seam runs through the middle of the USB socket, so the board drops straight in
+  let seam_z = board_top + 1.4 mm
+  let usb_z = board_top + 1.35 mm
+  let tongue_t = 1.1 mm
+  let tongue_h = 3 mm
+  let click_z = seam_z + 2 mm
+  let reset_y = -board_l / 2 + 3.4 mm
+  // rough: middle of the red power LED, traced from the photo
+  let led_x = board_w / 2 - 2.5 mm
+  let led_y = -board_l / 2 + 2.6 mm
+
+  // Outer block of the lower half
+  sketch outer_plan on xy { outline = rect(out_w, out_l, corner: 4 mm) }
+  body = extrude(outer_plan, seam_z)
+  // Room for the board
+  sketch room_plan on body.top { room = rect(in_w, in_l, corner: 1 mm) }
+  room = cut(room_plan, depth: seam_z - base_t)
+  // Soft edge underneath, prints without supports
+  bottom_edge = chamfer(edges(body.bottom, body.sides), 1.2 mm)
+  // Fine shadow line at the seam
+  seam_edge = chamfer(edges(body.top, body.sides), 0.3 mm)
+  // Four rests under the ends of the board, clear of all solder joints
+  sketch rest_plan on xy {
+    front_rest = rect(3 mm, 4.4 mm, center: [7.5 mm, -in_l / 2 + 2 mm])
+    back_rest = rect(5 mm, 5.4 mm, center: [10.5 mm, in_l / 2 - 2.5 mm])
+    both = front_rest + back_rest
+    outline = both + mirror(both, across: y)
+  }
+  rests = extrude(rest_plan, board_z)
+  // Dovetail groove underneath: slides onto the rail of the display stand, closed at one end as a stop
+  sketch rail_plan on yz(14.5 mm) {
+    half = polygon([[-0.01 mm, -1 mm], [6 mm + rail_gap + 0.3 mm, -1 mm], [6 mm + rail_gap + 0.3 mm, 0], [6 mm + rail_gap, 0.3 mm], [7.2 mm + rail_gap, 1.2 mm], [7.2 mm + rail_gap, 2.8 mm], [-0.01 mm, 2.8 mm]])
+    outline = half + mirror(half, across: y)
+  }
+  rail_groove = cut(rail_plan, depth: 14.5 mm + out_w / 2 + 1 mm)
+  // Spring arm beside the groove, its nub clicks into the notch of the rail
+  sketch spring_plan on xy {
+    window = rect(16.2 mm, 4.55 mm, center: [1.9 mm, 8.525 mm])
+    arm = rect(16 mm, 2 mm, center: [3 mm, 8.6 mm])
+    nub = polygon([[-5 mm, 7.7 mm], [-5 mm, 7.6 mm], [-3.6 mm, 7.2 mm - grip], [-2.8 mm, 7.2 mm - grip], [-1.4 mm, 7.6 mm], [-1.4 mm, 7.7 mm]])
+    outline = window - arm - nub
+  }
+  spring_gap = cut(spring_plan, from: -2.8 mm, depth: 3.8 mm)
+  // Gap above the arm, so it moves freely under a closed floor that bridges cleanly from side to side
+  sketch arm_top_plan on xy { over_arm = rect(16.2 mm, 4.55 mm, center: [1.9 mm, 8.525 mm]) }
+  arm_top_gap = cut(arm_top_plan, from: -2.8 mm, depth: 0.6 mm)
+  // Tongue that guides the upper half
+  sketch tongue_plan on xy(seam_z - 0.01 mm) {
+    outside = rect(in_w + 2 * tongue_t, in_l + 2 * tongue_t, corner: 2.1 mm)
+    inside_edge = rect(in_w, in_l, corner: 1 mm)
+    outline = outside - inside_edge
+  }
+  tongue = extrude(tongue_plan, tongue_h + 0.01 mm)
+  // Lead-in so the halves find each other
+  lead_in = chamfer(edges(tongue.end, tongue.side(outside)), 0.4 mm)
+  // Ridges that click into the upper half, one on each long side
+  sketch ridge_plan on xz {
+    ridge = polygon([[in_w / 2 + tongue_t - 0.3 mm, click_z - 0.95 mm], [in_w / 2 + tongue_t + click, click_z - 0.05 mm], [in_w / 2 + tongue_t + click, click_z + 0.05 mm], [in_w / 2 + tongue_t - 0.3 mm, click_z + 0.95 mm]])
+    outline = ridge + mirror(ridge, across: y)
+  }
+  ridges = extrude(ridge_plan, 14 mm, both: true)
+  // Tongue ends beside the USB socket
+  sketch front_gap_plan on xz(in_l / 2 - 1 mm) { front_gap = rect(15 mm, tongue_h + 1 mm, center: [0, seam_z + tongue_h / 2 + 0.5 mm]) }
+  front_gap = cut(front_gap_plan, from: -10 mm, depth: 10 mm)
+  // Opening for the USB socket
+  sketch usb_plan on xz(in_l / 2 - 1 mm) { usb = rect(9.2 mm, 3.9 mm, center: [0, usb_z], corner: 0.8 mm) }
+  usb = cut(usb_plan, from: -10 mm, depth: 10 mm)
+  // Shallow pocket so the plug's grip can go in all the way
+  sketch pocket_plan on xz(out_l / 2 - 1.4 mm) { pocket = rect(12.4 mm, 8 mm, center: [0, usb_z], corner: 2 mm) }
+  pocket = cut(pocket_plan, from: -5 mm, depth: 5 mm)
+
+  cap = cut(above: xy(3.4 mm))
+  sketch trim_plan on xy { keep_box = rect(21 mm, 21.5 mm, center: [2 mm, 1.25 mm]) }
+  trim = cut(trim_plan, from: -10 mm, depth: 20 mm, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

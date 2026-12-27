@@ -1,0 +1,6 @@
+partdown 3
+assembly "Passprobe Schiene" {
+  use schiene = part("schiene.part")
+  use nut = part("nut.part")
+  joint schub = prismatic(schiene.seat, nut.seat, same_way: true, limit: 0..60 mm, at: 0 mm)
+}
