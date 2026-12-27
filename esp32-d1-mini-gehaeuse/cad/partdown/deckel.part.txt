@@ -1,0 +1,60 @@
+partdown 3
+part "Oberschale" {
+  use s = part("schale.part")
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // board, sockets and solder tips measure 11.48 mm in all; rough: the sockets' own share is guessed
+  param headers = 8.5 mm in 0..15 mm "Höhe der Buchsenleisten"
+  param headroom = 0.5 mm in 0.1..3 mm "Luft über den Leisten"
+  param roof_t = 1.6 mm in 1.2..3 mm "Deckenstärke"
+  param window_t = 0.4 mm in 0.2..0.8 mm "Dicke des Lichtfensters"
+
+  let roof_in = s.board_top + max(headers, 4 mm) + headroom
+  let top_z = roof_in + roof_t
+  let tube_z = s.board_top + 2 mm
+
+  // Outer block of the upper half
+  sketch outer_plan on xy(s.seam_z) { outline = rect(s.out_w, s.out_l, corner: 4 mm) }
+  body = extrude(outer_plan, top_z - s.seam_z)
+  // Room above the board
+  sketch room_plan on body.bottom { room = rect(s.in_w, s.in_l, corner: 1 mm) }
+  room = cut(room_plan, depth: roof_in - s.seam_z)
+  // Soft edge on top, prints without supports
+  top_edge = chamfer(edges(body.top, body.sides), 1.2 mm)
+  // Fine shadow line at the seam
+  seam_edge = chamfer(edges(body.bottom, body.sides), 0.3 mm)
+  // Step for the tongue, left solid beside the USB socket
+  sketch step_plan on xy(s.seam_z + s.tongue_h + 0.25 mm) {
+    ring = rect(s.in_w + 2 * s.tongue_t + 2 * s.slack, s.in_l + 2 * s.tongue_t + 2 * s.slack, corner: 2.3 mm)
+    socket = rect(14.4 mm, 10 mm, center: [0, -s.in_l / 2 - 5 mm])
+    outline = ring - socket
+  }
+  step = cut(step_plan, depth: s.tongue_h + 0.75 mm)
+  // Grooves that the ridges click into
+  sketch groove_plan on xz {
+    groove = polygon([[s.in_w / 2 + s.tongue_t - 0.3 mm, s.click_z - 1.05 mm], [s.in_w / 2 + s.tongue_t + s.click + 0.08 mm, s.click_z - 0.05 mm], [s.in_w / 2 + s.tongue_t + s.click + 0.08 mm, s.click_z + 0.15 mm], [s.in_w / 2 + s.tongue_t - 0.3 mm, s.click_z + 1.25 mm]])
+    outline = groove + mirror(groove, across: y)
+  }
+  grooves = cut(groove_plan, depth: 15 mm, both: true)
+  // Opening for the USB socket
+  sketch usb_plan on xz(s.in_l / 2 - 1 mm) { usb = rect(9.2 mm, 3.9 mm, center: [0, s.usb_z], corner: 0.8 mm) }
+  usb = cut(usb_plan, from: -10 mm, depth: 10 mm)
+  // Shallow pocket so the plug's grip can go in all the way
+  sketch pocket_plan on xz(s.out_l / 2 - 1.4 mm) { pocket = rect(12.4 mm, 8 mm, center: [0, s.usb_z], corner: 2 mm) }
+  pocket = cut(pocket_plan, from: -5 mm, depth: 5 mm)
+  // Tube over the red power LED, so its light reaches the window and not the seam
+  sketch tube_plan on xy(tube_z) { tube = circle(d: 5 mm, center: [s.led_x, s.led_y]) }
+  tube = extrude(tube_plan, roof_in - tube_z + 0.2 mm)
+  // Window left as a thin white skin, so the red dot shows only when lit
+  sketch light_plan on xy(top_z - window_t) { light = circle(d: 3.4 mm, center: [s.led_x, s.led_y]) }
+  light = cut(light_plan, depth: top_z - window_t - tube_z + 0.5 mm)
+  // Notch at the back to lift the upper half with a coin or fingernail
+  sketch notch_plan on body.back { notch = rect(12 mm, 2.4 mm, center: [0, s.seam_z], corner: 0.6 mm) }
+  notch = cut(notch_plan, depth: 1.3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Funkmodul, USB und Reset" {
+  use s = part("schale.part")
+  bought
+  designation ""
+  material "304 stainless"
+  color "#b9bcc0"
+  mass 5 g
+  sketch module_plan on xy(s.board_top) { outline = rect(16 mm, 18 mm, center: [0, 3.5 mm], corner: 0.5 mm) }
+  module = extrude(module_plan, 3.2 mm)
+  // Micro-USB socket, 1 mm proud of the board
+  sketch usb_plan on xz(s.board_l / 2 + 1 mm) { shell = polygon([[-3.8 mm, s.board_top + 2.7 mm], [-3.8 mm, s.board_top + 1.2 mm], [-2.8 mm, s.board_top], [2.8 mm, s.board_top], [3.8 mm, s.board_top + 1.2 mm], [3.8 mm, s.board_top + 2.7 mm]], corner: 0.4 mm) }
+  usb = extrude(usb_plan, 5.6 mm, down: true)
+  sketch mouth_plan on xz(s.board_l / 2 + 1 mm) { mouth = rect(6.9 mm, 1.6 mm, center: [0, s.board_top + 1.65 mm]) }
+  mouth = cut(mouth_plan, depth: 4.5 mm)
+  // Reset button, pressed from the side
+  sketch button_plan on xy(s.board_top) {
+    case = rect(1.8 mm, 4 mm, center: [-s.board_w / 2 + 3.8 mm, s.reset_y])
+    plunger = rect(1 mm, 1.8 mm, center: [-s.board_w / 2 + 2.6 mm, s.reset_y])
+    outline = case + plunger
+  }
+  button = extrude(button_plan, 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

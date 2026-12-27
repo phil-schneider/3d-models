@@ -1,0 +1,17 @@
+partdown 3
+part "Buchsenleisten" {
+  use s = part("schale.part")
+  bought
+  designation ""
+  material "ABS"
+  color "#26282b"
+  sketch plan on xy(s.board_top) {
+    strips = repeat(rect(2.5 mm, 25.4 mm), at: [[11.43 mm, -0.35 mm], [13.97 mm, -0.35 mm], [-11.43 mm, -0.35 mm], [-13.97 mm, -0.35 mm]])
+  }
+  strips = extrude(plan, 8.5 mm)
+  sketch pins_plan on xy(s.board_top + 8.5 mm) {
+    pins = repeat(rect(0.9 mm, 0.9 mm), at: mirrored(grid(center: [12.7 mm, -0.35 mm], count: [2, 10], step: [2.54 mm, 2.54 mm]), across: y))
+  }
+  pins = cut(pins_plan, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

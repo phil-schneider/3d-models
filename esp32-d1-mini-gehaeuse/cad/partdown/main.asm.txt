@@ -1,0 +1,14 @@
+partdown 3
+assembly "ESP32 D1 Mini Gehäuse" {
+  use schale = part("schale.part")
+  use deckel = part("deckel.part")
+  use platine = part("platine.part")
+  use leisten = part("leisten.part")
+  use modul = part("modul.part")
+  joint platine_sitz = fixed(schale.seat, platine.seat, same_way: true)
+  joint leisten_sitz = fixed(schale.seat, leisten.seat, same_way: true)
+  joint modul_sitz = fixed(schale.seat, modul.seat, same_way: true)
+  joint deckel_auf = prismatic(schale.seat, deckel.seat, same_way: true, limit: 0..25 mm, at: 0 mm)
+  pose offen = [deckel_auf: 25 mm]
+  check no_collisions(sweep: [])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "ESP32-Platine" {
+  use s = part("schale.part")
+  bought
+  designation "ESP32 D1 Mini, 39 x 31,5 mm"
+  material "FR4" (density: 1850 kg/m3)
+  color "#1c5fa8"
+  // rough: outline and parts traced from the photos
+  sketch plan on xy(s.board_z) {
+    board = rect(s.board_w, s.board_l)
+    button_side = rect(2.8 mm, 6.1 mm, center: [-s.board_w / 2 + 1.4 mm, -s.board_l / 2 + 3.05 mm])
+    recess = rect(9.5 mm, 1 mm, center: [0, -s.board_l / 2 + 0.5 mm])
+    ear = polygon([[s.board_w / 2, s.board_l / 2], [s.board_w / 2 - 2.5 mm, s.board_l / 2], [s.board_w / 2, s.board_l / 2 - 2.5 mm]])
+    outline = board - button_side - recess - ear - mirror(ear, across: y)
+  }
+  board = extrude(plan, s.board_t)
+  // Solder joints under the headers
+  sketch joints_plan on board.bottom {
+    joints = repeat(circle(d: 1.7 mm), at: mirrored(grid(center: [12.7 mm, 0.35 mm], count: [2, 10], step: [2.54 mm, 2.54 mm]), across: y))
+  }
+  joints = extrude(joints_plan, 1.38 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
