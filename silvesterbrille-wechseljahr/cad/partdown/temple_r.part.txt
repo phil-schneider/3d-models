@@ -9,20 +9,20 @@ part "Bügel rechts" {
   let heel = 8.6 mm - 0.25 mm
 
   // Bügel mit Ohrbogen, flach auf der Aussenseite gedruckt
-  sketch arm_plan on yz(3 mm - 3.2 mm) {
+  sketch arm_plan on yz(3.9 mm - 3.2 mm) {
     tip = circle(d: 9 mm, center: [length, -26 mm])
-    outline = stroke([12 mm, 0], line([length - 38 mm, 0]), arc([length, -26 mm], radius: 34 mm, way: cw), width: 9 mm) + rect(18 mm, 12.4 mm, center: [12.8 mm, 0], corner: 2 mm) + tip
+    outline = stroke([12 mm, 0], line([length - 38 mm, 0]), arc([length, -26 mm], radius: 34 mm, way: cw), width: 9 mm) + rect(17.2 mm, 12.4 mm, center: [13.2 mm, 0], corner: 2 mm) + tip
   }
   arm = extrude(arm_plan, 3.2 mm)
   // Weiche Kanten am Kopf
   soft_arm = chamfer(edges(arm.start + arm.end, arm.sides), 0.5 mm)
   // Scharnierzunge: rund um die Achse, aussen eine Ferse als Anschlag bei 90 Grad
   sketch tongue_plan on xy(-2.6 mm) {
-    outline = circle(r: 3 mm) + rect(3 mm, heel + 5 mm, center: [1.5 mm, (5 mm - heel) / 2]) + polygon([[-3 mm, 0], [3 mm, 0], [3 mm, 9 mm], [-0.2 mm, 9 mm]])
+    outline = circle(r: 3.9 mm) + rect(3.9 mm, heel + 5 mm, center: [1.95 mm, (5 mm - heel) / 2]) + polygon([[-3.9 mm, 0], [3.9 mm, 0], [3.9 mm, 9 mm], [0.7 mm, 9 mm]])
   }
   tongue = extrude(tongue_plan, 5.2 mm)
-  // Bohrung mit Spiel für den Filamentstift
-  sketch bore_plan on xy { outline = circle(d: 2.2 mm) }
+  // Bohrung mit Spiel, darin dreht sich der Steckstift
+  sketch bore_plan on xy { outline = circle(d: 4.2 mm) }
   bore = cut(bore_plan)
   sketch word_plan on arm.right { outline = text("GUTEN RUTSCH", height: 6.2 mm, font: bold, at: [46 mm, -3.1 mm], align: center) }
   word_pocket = cut(word_plan, depth: inlay)

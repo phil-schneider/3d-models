@@ -5,7 +5,7 @@ lässt. Die Zahl ist eine eigene Platte, gleitet auf zwei Schwalbenschwanz-Schie
 mit einer Federzunge ein. Zum Wechseln nach oben herausziehen. Jahreszahlen, Bügel und Stifte sind bei allen drei
 Versionen gleich, für ein neues Jahr wird nur eine neue Platte gedruckt.
 
-> **Stand v1: noch nicht gedruckt.** Klick und Passung sind nur am Modell geprüft, die Bambu-Dateien wurden noch
+> **Stand v2: noch nicht gedruckt.** Klick, Steckstifte und Passung sind nur am Modell geprüft, die Bambu-Dateien wurden noch
 > nicht in Bambu Studio geslict.
 
 | Sekt | Bier | Aperol/Spritz |
@@ -22,21 +22,23 @@ Versionen gleich, für ein neues Jahr wird nur eine neue Platte gedruckt.
 | Dicke der Front / der Jahreszahl | 3,2 mm / 3 mm |
 | Farbeinlagen | 0,8 mm tief (4 Schichten) |
 | Spiel der Schienen | 0,2 mm je Seite, einstellbar |
+| Steckstift | 16,8 mm lang, Schaft 3,6 mm, Haken 4,8 mm, 2,4 mm flach |
+| Bohrungen im Scharnier | Front 4,0 mm, Bügel 4,2 mm |
 
 ## Dateien
 
 | Datei | Inhalt | Filamentwechsel (berechnet) |
 |---|---|---|
-| `bambu/silvesterbrille-bier-2027_P2S_v1.3mf` | 2 Bier-Brillen mit 2027 | 8 |
-| `bambu/silvesterbrille-bier-2028_P2S_v1.3mf` | 2 Bier-Brillen mit 2028 | 8 |
-| `bambu/silvesterbrille-sekt-2028_P2S_v1.3mf` | 1 Sekt-Brille mit 2028 | 8 |
-| `bambu/silvesterbrille-spritz-2028_P2S_v1.3mf` | 1 Aperol/Spritz-Brille mit 2028 | 12 |
-| `bambu/jahreszahl-2028_P2S_v1.3mf` | nur 2 Jahreszahlen 2028, für vorhandene Brillen | 4 |
+| `bambu/silvesterbrille-bier-2027_P2S_v2.3mf` | 2 Bier-Brillen mit 2027, 6 Steckstifte (2 Ersatz) | 8 |
+| `bambu/silvesterbrille-bier-2028_P2S_v2.3mf` | 2 Bier-Brillen mit 2028, 6 Steckstifte (2 Ersatz) | 8 |
+| `bambu/silvesterbrille-sekt-2028_P2S_v2.3mf` | 1 Sekt-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 8 |
+| `bambu/silvesterbrille-spritz-2028_P2S_v2.3mf` | 1 Aperol/Spritz-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 12 |
+| `bambu/jahreszahl-2028_P2S_v2.3mf` | nur 2 Jahreszahlen 2028, für vorhandene Brillen | 4 |
 | `stl/` | alle Teile, je Farbe eine Datei mit gemeinsamen Koordinaten | |
 | `cad/jahreszahl-2028.step` | Jahreszahl 2028 für andere CAD-Programme | |
 | `cad/partdown/` | parametrische Quelle (Partdown, das Textformat von Claude 3D Builds) | |
 
-**Für Silvester 2028 mit vorhandener Brille reicht `jahreszahl-2028_P2S_v1.3mf`.**
+**Für Silvester 2028 mit vorhandener Brille reicht `jahreszahl-2028_P2S_v2.3mf`.**
 
 ## Druck
 
@@ -60,9 +62,13 @@ weil es nur Dekoration für drinnen ist.
 
 ## Montage
 
-1. Pro Brille zwei Stücke 1,75-mm-Filament zu je 11 mm als Scharnierstifte abschneiden.
-2. Bügel einsetzen, Stifte durchstecken und oben mit je einem Tropfen Kleber sichern.
+1. Bügel ins Scharnier schieben, bis die Löcher übereinander liegen.
+2. Steckstift von oben durchdrücken, bis die beiden Haken unten einrasten. Kein Kleber nötig. Zuerst an einem Bügel
+   ausprobieren.
 3. Jahreszahl von oben einschieben, bis sie einrastet.
+
+Zum Lösen eines Bügels die Haken unten zusammendrücken und den Stift nach oben herausschieben. Beim Zusammenklappen
+zuerst den linken Bügel („PROST NEUJAHR“) einklappen.
 
 ## Hinweise
 
@@ -78,4 +84,7 @@ und liegt hier nicht bei.
 
 ## Versionen
 
+- **v2** (28.12.2026): Bügel mit gedruckten Steckstiften statt Filamentstücken und Kleber, Scharniere verstärkt.
+  Fronten und Bügel aus v1 haben kleinere Bohrungen und passen nicht zu den Stiften. Jahreszahlen unverändert, sie
+  passen zu v1 und v2.
 - **v1** (27.12.2026): erste Fassung, Sekt, Bier und Aperol/Spritz, Jahreszahlen 2027 und 2028.

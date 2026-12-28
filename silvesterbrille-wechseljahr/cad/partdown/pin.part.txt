@@ -1,11 +1,25 @@
 partdown 3
-part "Scharnierstift" {
-  // why: ein Stück 1,75-mm-Filament reicht als Achse, kein Metall nötig
+part "Steckstift" {
   material "PLA"
   color "#1b1b1d"
-  bought
-  designation "PLA-Filament 1,75 mm, 11 mm lang"
-  sketch plan on xy(-5.4 mm) { outline = circle(d: 1.75 mm) }
-  rod = extrude(plan, 11 mm)
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS", walls: 4, infill: 100), material "PA12"
+  param shaft_d = 3.6 mm in 3.4..3.7 mm "Dicke des Schafts"
+  param barb_d = 4.8 mm in 4.5..4.9 mm "Breite der Rasthaken"
+  param slot_w = 1.4 mm in 1.2..1.5 mm "Breite des Schlitzes"
+
+  // Halber Umriss: Kopf oben, Schaft, unten die Rasthaken mit schräger Spitze
+  sketch profile on xz {
+    // why: 0.4 mm Luft über dem Haken, damit sich der Bügel frei klappen lässt
+    outline = polygon([[0, 7.8 mm], [3 mm, 7.8 mm], [3.4 mm, 7.4 mm], [3.4 mm, 6.2 mm], [shaft_d / 2, 6.2 mm], [shaft_d / 2, -6.6 mm], [barb_d / 2, -6.6 mm], [1.4 mm, -9 mm], [0, -9 mm]])
+  }
+  body = revolve(profile, axis: y)
+  // Vorn und hinten flach: druckt liegend ohne Stützen, Lagen längs zum Stift
+  sketch flat_plan on yz { outline = rect(8 mm, 24 mm, center: [5.2 mm, -0.6 mm]) + rect(8 mm, 24 mm, center: [-5.2 mm, -0.6 mm]) }
+  flats = cut(flat_plan)
+  // Langer Schlitz: die beiden Arme federn beim Einstecken zusammen
+  sketch slot_plan on xz { outline = slot(from: [0, 3 mm], to: [0, -14 mm], width: slot_w) }
+  spring_slot = cut(slot_plan)
+  frame print_bed = place(flats.walls.near([0, -1.2 mm, 5 mm]), at: [0, 0])
   frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

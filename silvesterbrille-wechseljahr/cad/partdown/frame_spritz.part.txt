@@ -8,7 +8,7 @@ part "Brillenfront Spritzversion" {
   param thick = 3.2 mm in 2.8..4 mm "Dicke der Front"
   param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlagen"
   param slot_gap = 0.2 mm in 0.1..0.35 mm "Spiel der Schwalbenschwänze je Seite"
-  param pin_d = 1.9 mm in 1.75..2.2 mm "Bohrung für Filamentstift"
+  param pin_d = 4 mm in 3.9..4.2 mm "Bohrung für den Steckstift"
 
   // Schwarze Front mit Gläsern, Steg, Trägerleiste und Sternplatten
   sketch front_plan on xz {
@@ -92,13 +92,13 @@ part "Brillenfront Spritzversion" {
 
   // Scharnieraugen; rechts sitzt die Achse tiefer, damit die Bügel übereinander klappen
   let ax = span / 2
-  let eye = formula(d, is: circle(r: 3.2 mm, center: [0, d]) + rect(6.4 mm, d + 0.5 mm, center: [0, d / 2 - 0.25 mm]))
+  let eye = formula(d, is: circle(r: 3.9 mm, center: [0, d]) + rect(7.8 mm, d + 0.5 mm, center: [0, d / 2 - 0.25 mm]))
   sketch lug_plan on xy(1.8 mm) { outline = move(eye(4.8 mm), by: [-ax, 0]) + move(eye(8.6 mm), by: [ax, 0]) }
   lower_lugs = extrude(lug_plan, 3.3 mm)
   upper_lugs = extrude(lug_plan, 3.3 mm, from: 9.1 mm)
-  // Stiftlöcher von oben, unten geschlossen, damit der Stift nicht durchfällt
+  // Durchgehende Stiftlöcher: der Steckstift rastet unter der unteren Öse ein
   sketch pin_plan on xy(14.2 mm) { outline = circle(d: pin_d, center: [-ax, 4.8 mm]) + circle(d: pin_d, center: [ax, 8.6 mm]) }
-  pin_holes = cut(pin_plan, depth: 11.6 mm)
+  pin_holes = cut(pin_plan, depth: 12.6 mm)
 
   frame print_bed = place(front.front, at: [0, 0])
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
