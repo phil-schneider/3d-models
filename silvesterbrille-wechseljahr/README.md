@@ -30,6 +30,8 @@ Versionen gleich, für ein neues Jahr wird nur eine neue Platte gedruckt.
 | Datei | Inhalt | Filamentwechsel (berechnet) |
 |---|---|---|
 | `bambu/silvesterbrille-bier-2027_P2S_v2.3mf` | 2 Bier-Brillen mit 2027, 6 Steckstifte (2 Ersatz) | 8 |
+| `bambu/silvesterbrille-sekt-2027_P2S_v2.3mf` | 1 Sekt-Brille mit 2027, 3 Steckstifte (1 Ersatz) | 8 |
+| `bambu/silvesterbrille-spritz-2027_P2S_v2.3mf` | 1 Aperol/Spritz-Brille mit 2027, 3 Steckstifte (1 Ersatz) | 12 |
 | `bambu/silvesterbrille-bier-2028_P2S_v2.3mf` | 2 Bier-Brillen mit 2028, 6 Steckstifte (2 Ersatz) | 8 |
 | `bambu/silvesterbrille-sekt-2028_P2S_v2.3mf` | 1 Sekt-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 8 |
 | `bambu/silvesterbrille-spritz-2028_P2S_v2.3mf` | 1 Aperol/Spritz-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 12 |
