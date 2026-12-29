@@ -5,7 +5,8 @@ assembly "E-Ink-Ständer mit Tasten vorne" {
   use rueckwand = part("rueckwand.part")
   use display = part("display.part")
   use platine = part("platine.part")
-  use akku = part("akku.part")
+  // Akku ist optional: ohne ihn liegt die Klebeantenne im Akkufach
+  //off use akku = part("akku.part")
   let c = cos(gehaeuse.lean)
   let s = sin(gehaeuse.lean)
   // Die Wanne samt Platine, Akku und Kabel lässt sich nach hinten herausziehen
@@ -17,8 +18,20 @@ assembly "E-Ink-Ständer mit Tasten vorne" {
   joint display_sitz = fixed(bild, display.sitz, same_way: true)
   use fuesse = part("klebefuss.part", copies: 4)
   joint fs = fixed(wanne.fuss_k, fuesse.sitz, same_way: true, offset_a: place(origin: [0, 0, -0.5 mm], z: [0, 0, 1]))
+  // Kabel und Antenne aus dem Bausatz, schematisch gezeigt
+  use flachkabel = part("flachkabel.part")
+  joint flachkabel_sitz = fixed(gehaeuse.base, flachkabel.sitz, same_way: true)
+  use verbinder = part("verbinder.part")
+  joint verbinder_sitz = fixed(wanne.base, verbinder.sitz, same_way: true)
+  use verlaengerung = part("verlaengerung.part")
+  joint verlaengerung_sitz = fixed(wanne.base, verlaengerung.sitz, same_way: true)
+  use antenne = part("antenne.part")
+  joint antenne_sitz = fixed(wanne.base, antenne.sitz, same_way: true, offset_a: place(origin: [-58.5 mm, 41 mm, 2.4 mm], z: [0, 0, 1]))
   use stecker = part("winkelstecker.part")
   joint stecker_sitz = fixed(wanne.us, stecker.sitz, same_way: true)
+  // Kabel zwischen Winkelstecker und Buchse, biegsam, schematisch gezeigt
+  use usb_kabel = part("usb_kabel.part")
+  joint usb_kabel_sitz = fixed(wanne.base, usb_kabel.sitz, same_way: true)
   // Die Buchse für das Stromkabel sitzt hinten; seitlich wahlweise über wanne.buchse_seite
   use buchsenhalter = part("buchsenhalter.part")
   joint buchse_platz = fixed(wanne.buchse_hinten, buchsenhalter.sitz, same_way: true)
@@ -26,13 +39,13 @@ assembly "E-Ink-Ständer mit Tasten vorne" {
   joint buchse_sitz = fixed(buchsenhalter.bu, buchse.sitz, same_way: true)
   use deckel = part("deckel.part")
   joint deckel_platz = fixed(wanne.deckel_seite, deckel.sitz, same_way: true)
-  // Wandhalter, hinter dem Ständer gezeigt; bei 0 mm ist das Gehäuse eingehängt
+  // Wandhalter, nur für die Wand; bei 0 mm ist das Gehäuse eingehängt
   use wandhalter = part("wandhalter.part")
   frame wand = place(origin: [0, 78.3 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
-  joint wand_abstand = prismatic(wand, wandhalter.gleit, same_way: true, limit: 0..130 mm, at: 120 mm)
+  joint wand_abstand = prismatic(wand, wandhalter.gleit, same_way: true, limit: 0..130 mm, at: 0 mm)
   // Schraube von unten sichert den Zapfen am Gehäuse; bei 0 mm ist sie eingedreht
   use schraube = part("schraube.part")
-  joint schraube_weg = prismatic(wandhalter.sicherung, schraube.sitz, same_way: true, limit: 0..60 mm, at: 8 mm)
+  joint schraube_weg = prismatic(wandhalter.sicherung, schraube.sitz, same_way: true, limit: 0..60 mm, at: 0 mm)
   fit sicherung = threaded(schraube, wandhalter, pitch: 0.5 mm)
   // Separates ESP32-Gehäuse, hinter dem Display aufgeschoben; der Ständer funktioniert auch ohne
   use esp_gehaeuse = part("esp_gehaeuse.part")
@@ -46,5 +59,5 @@ assembly "E-Ink-Ständer mit Tasten vorne" {
   use taste_3 = part("b_taste_3.part")
   joint druck_3 = prismatic(gehaeuse.taste, taste_3.sitz, same_way: true, limit: -0.4..0 mm, at: 0 mm)
   joint platine_sitz = fixed(wanne.pl, platine.sitz, same_way: true)
-  joint akku_sitz = fixed(wanne.ak, akku.sitz, same_way: true)
+  //off joint akku_sitz = fixed(wanne.ak, akku.sitz, same_way: true)
 }

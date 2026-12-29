@@ -1,0 +1,12 @@
+partdown 3
+part "Weisse Verlängerung 10 cm (schematisch)" {
+  bought
+  designation "aus dem TRMNL-Bausatz"
+  material "PET"
+  mass 1 g
+  color "#eef2f8"
+  // rough: Überlänge liegt in flachen Schlaufen über und hinter der Platine
+  sketch verlauf on yz(-17.45 mm) { band = polygon([[38.05 mm, 16.21 mm], [40.04 mm, 15.31 mm], [43.02 mm, 14.42 mm], [59.99 mm, 14.42 mm], [60.84 mm, 14.52 mm], [61.09 mm, 14.76 mm], [61.18 mm, 15.10 mm], [61.09 mm, 15.44 mm], [60.84 mm, 15.69 mm], [60.48 mm, 15.78 mm], [44.98 mm, 15.78 mm], [44.54 mm, 15.90 mm], [44.20 mm, 16.24 mm], [44.08 mm, 16.70 mm], [44.20 mm, 17.16 mm], [44.54 mm, 17.50 mm], [44.98 mm, 17.62 mm], [69.01 mm, 17.62 mm], [70.83 mm, 17.27 mm], [71.82 mm, 16.29 mm], [72.17 mm, 14.95 mm], [71.82 mm, 13.61 mm], [70.84 mm, 12.63 mm], [69.52 mm, 12.28 mm], [60.05 mm, 12.28 mm], [60.05 mm, 12.52 mm], [69.48 mm, 12.52 mm], [70.71 mm, 12.85 mm], [71.60 mm, 13.74 mm], [71.93 mm, 14.95 mm], [71.60 mm, 16.16 mm], [70.72 mm, 17.05 mm], [68.99 mm, 17.38 mm], [45.02 mm, 17.38 mm], [44.66 mm, 17.29 mm], [44.41 mm, 17.04 mm], [44.32 mm, 16.70 mm], [44.41 mm, 16.36 mm], [44.66 mm, 16.11 mm], [45.02 mm, 16.02 mm], [60.52 mm, 16.02 mm], [60.96 mm, 15.90 mm], [61.30 mm, 15.56 mm], [61.42 mm, 15.10 mm], [61.30 mm, 14.64 mm], [60.96 mm, 14.29 mm], [60.01 mm, 14.18 mm], [42.98 mm, 14.18 mm], [39.96 mm, 15.09 mm], [37.95 mm, 15.99 mm]]) }
+  band = extrude(verlauf, 12.5 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

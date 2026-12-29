@@ -1,0 +1,12 @@
+partdown 3
+part "Flachkabel am Display (schematisch)" {
+  bought
+  designation ""
+  material "Kapton"
+  mass 0.5 g
+  color "#d9822b"
+  // rough: gehört fest zum Display; Lage in der Breite ist angenommen, Länge vom Foto geschätzt
+  sketch verlauf on yz(-17.45 mm) { band = polygon([[7.81 mm, 18.90 mm], [8.84 mm, 18.31 mm], [10.01 mm, 18.10 mm], [17.01 mm, 18.02 mm], [22.02 mm, 17.22 mm], [25.52 mm, 16.52 mm], [28.51 mm, 16.22 mm], [28.49 mm, 15.98 mm], [25.48 mm, 16.28 mm], [21.98 mm, 16.98 mm], [16.99 mm, 17.78 mm], [9.99 mm, 17.86 mm], [8.76 mm, 18.09 mm], [7.69 mm, 18.70 mm]]) }
+  band = extrude(verlauf, 12.5 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

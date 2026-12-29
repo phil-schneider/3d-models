@@ -1,0 +1,15 @@
+partdown 3
+part "Klebeantenne (schematisch)" {
+  bought
+  designation "aus dem TRMNL-Bausatz"
+  material "PET"
+  mass 1 g
+  color "#2f5d4a"
+  // rough: Grösse angenommen, 38 x 18 mm; das Feld in der Wanne fasst 41 x 21 mm
+  sketch plan on xy { folie = rect(18 mm, 38 mm, corner: 1.5 mm) }
+  folie = extrude(plan, 0.3 mm)
+  sketch pad_plan on folie.top { pad = rect(5 mm, 3 mm, center: [5.5 mm, 0]) }
+  pad = extrude(pad_plan, 0.8 mm)
+  color pad "#d8b25a"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

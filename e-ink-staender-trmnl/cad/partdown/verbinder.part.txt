@@ -1,0 +1,16 @@
+partdown 3
+part "Verbinder der Verlängerung (schematisch)" {
+  bought
+  designation "aus dem TRMNL-Bausatz"
+  material "ABS"
+  mass 0.8 g
+  color "#33363a"
+  // rough: Länge und Breite vom Foto geschätzt, Dicke angenommen
+  sketch rahmen_plan on xy(14.9 mm) { rahmen = rect(18.2 mm, 9.4 mm, center: [-11.2 mm, 33.25 mm]) - rect(1.2 mm, 3 mm, center: [-19.799999999999997 mm, 33.25 mm]) - rect(1.2 mm, 3 mm, center: [-2.5999999999999996 mm, 33.25 mm]) }
+  rahmen = extrude(rahmen_plan, 2.4 mm)
+  // Weisse Fläche liegt im Gehäuse unten, auf derselben Seite wie die Kontakte
+  sketch deckel_plan on xy(14.9 mm) { weiss = rect(16.7 mm, 6.2 mm, center: [-11.2 mm, 33.25 mm]) }
+  weiss = extrude(deckel_plan, 0.4 mm, down: true)
+  color weiss "#f4f4f2"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
