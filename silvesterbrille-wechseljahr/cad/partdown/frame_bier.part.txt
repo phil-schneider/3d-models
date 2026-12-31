@@ -10,6 +10,12 @@ part "Brillenfront Bierversion" {
   param slot_gap = 0.2 mm in 0.1..0.35 mm "Spiel der Schwalbenschwänze je Seite"
   param pin_d = 4 mm in 3.9..4.2 mm "Bohrung für den Steckstift"
 
+  // Nasenauflage: Anlagefläche wie bei der Brille, die gut sitzt; x liegt je Seite aussen von der Mitte
+  param pad_h = 7 mm in 4..9 mm "Höhe der Nasenauflage"
+  param nose_gap = 22.8 mm in 20..27 mm "Weite zwischen den Nasenauflagen"
+  let pad_x = formula(y, w, is: nose_gap / 2 + 0.4 * y + w / 2 / 0.936)
+  let pad = formula(y, w, is: slot(from: [pad_x(y, w) - 2.6 mm, -4.5 mm], to: [pad_x(y, w) + 1.9 mm, -16.5 mm], width: w))
+
   // Schwarze Front mit Gläsern, Steg, Trägerleiste und Sternplatten
   sketch front_plan on xz {
     mug = polygon([[-18.5 mm, -7 mm], [18.5 mm, -7 mm], [23 mm, 45 mm], [-23 mm, 45 mm]], corner: 3 mm)
@@ -27,8 +33,20 @@ part "Brillenfront Bierversion" {
     outline = round(half + mirror(half, across: y) + bridge + brow, 1.2 mm) - view - mirror(view, across: y)
   }
   front = extrude(front_plan, thick)
+
   // Weiche Kanten auf der Gesichtsseite, vor allem an der Nase
   soft_back = chamfer(edges(front.back, front.sides), 0.7 mm)
+
+  // Zwei Nasenauflagen, die sich zum Gesicht hin öffnen
+  sketch pad_foot_plan on xz { outline = pad(0 mm, 5 mm) + mirror(pad(0 mm, 5 mm), across: y) }
+  pad_foot = extrude(pad_foot_plan, thick)
+  sketch pad_low on xz { outline = pad(0 mm, 5 mm) }
+  sketch pad_high on xz(-pad_h) { outline = pad(pad_h, 4.2 mm) }
+  pad_r = loft([pad_low, pad_high])
+  // Runde Kanten auf der Haut
+  pad_soft = fillet(edges(pad_r.end, pad_r.sides), 1.5 mm)
+  pad_l = mirror(pad_r + pad_soft, across: yz)
+
 
   // Vertiefungen für die eingelegten Farben
   sketch white_plan on front.front {

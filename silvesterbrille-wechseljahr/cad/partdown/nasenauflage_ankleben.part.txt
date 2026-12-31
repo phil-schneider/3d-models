@@ -1,0 +1,39 @@
+partdown 3
+part "Nasenauflage zum Ankleben" {
+  material "PLA"
+  color "#1b1b1d"
+  made by print(walls: 4, infill: 100)
+  param span = 144 mm in 136..156 mm "Abstand der Scharniere"
+  param base = 1.4 mm in 1..2 mm "Dicke der Klebefläche"
+  // Nasenauflage: Anlagefläche wie bei der Brille, die gut sitzt; x liegt je Seite aussen von der Mitte
+  param pad_h = 7 mm in 4..9 mm "Höhe der Nasenauflage"
+  param nose_gap = 22.8 mm in 20..27 mm "Weite zwischen den Nasenauflagen"
+  let pad_x = formula(y, w, is: nose_gap / 2 + 0.4 * y + w / 2 / 0.936)
+  let pad = formula(y, w, is: slot(from: [pad_x(y, w) - 2.6 mm, -4.5 mm], to: [pad_x(y, w) + 1.9 mm, -16.5 mm], width: w))
+
+  // Klebefläche: folgt dem Rand der gedruckten Bier-Front, 1 mm innerhalb der abgeschrägten Kante
+  sketch base_plan on xz(-base) {
+    mug = polygon([[-18.5 mm, -7 mm], [18.5 mm, -7 mm], [23 mm, 45 mm], [-23 mm, 45 mm]], corner: 3 mm)
+    foam = circle(r: 5.5 mm, center: [-19.5 mm, 42 mm]) + circle(r: 6 mm, center: [-10 mm, 43.5 mm]) + circle(r: 6.5 mm, center: [0, 42.5 mm]) + circle(r: 6 mm, center: [10 mm, 43.5 mm]) + circle(r: 5.5 mm, center: [18.5 mm, 42 mm]) + rect(38 mm, 5 mm, center: [0, 42 mm]) + slot(from: [-20.5 mm, 40 mm], to: [-20 mm, 30 mm], width: 5 mm)
+    window = polygon([[-14.5 mm, 13 mm], [14.5 mm, 13 mm], [16 mm, 55 mm], [-16 mm, 55 mm]], corner: 2 mm) - offset(foam, 1.2 mm)
+    grip = rect(18 mm, 25 mm, center: [-21 mm, 7.5 mm], corner: 7 mm)
+    star = polygon(plot(i, from: 0, to: 9, count: 10, at: [9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * sin(i * 36 deg), 9.6 mm * (0.76 + 0.24 * cos(i * 180 deg)) * cos(i * 36 deg)]), corner: 1.2 mm)
+    glass = move(turn(offset(mug + foam + grip, 2 mm), -12 deg), by: [-40.1 mm, -26.4 mm])
+    arm = rect(26 mm, 11 mm, center: [-62 mm, 8 mm])
+    pod = move(circle(r: 8.6 mm) + offset(star, 1.8 mm), by: [-span / 2 - 2.9 mm, 8 mm])
+    half = glass + arm + pod
+    bridge = rect(30 mm, 24 mm, center: [0, 16 mm]) - circle(d: 19 mm, center: [0, 1 mm])
+    brow = rect(92 mm, 24 mm, center: [0, 28 mm], corner: 3 mm) + rect(20 mm, 14 mm, center: [0, 37 mm], corner: 2 mm)
+    view = move(turn(offset(mug, -2.4 mm) & window, -12 deg), by: [-40.1 mm, -26.4 mm])
+    whole = round(half + mirror(half, across: y) + bridge + brow, 1.2 mm) - view - mirror(view, across: y)
+    outline = round((offset(whole, -1 mm) & rect(40 mm, 36 mm, center: [0, 0.5 mm], corner: 3 mm)) + pad(0 mm, 5 mm) + mirror(pad(0 mm, 5 mm), across: y), 0.8 mm)
+  }
+  base_plate = extrude(base_plan, base)
+  sketch pad_low on xz { outline = pad(0 mm, 5 mm) }
+  sketch pad_high on xz(-pad_h) { outline = pad(pad_h, 4.2 mm) }
+  pad_r = loft([pad_low, pad_high])
+  // Runde Kanten auf der Haut
+  pad_soft = fillet(edges(pad_r.end, pad_r.sides), 1.5 mm)
+  pad_l = mirror(pad_r + pad_soft, across: yz)
+  frame print_bed = place(base_plate.front, at: [0, 0])
+}

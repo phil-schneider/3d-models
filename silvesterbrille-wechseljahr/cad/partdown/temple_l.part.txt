@@ -4,7 +4,7 @@ part "Bügel links" {
   color "#1b1b1d"
   made by print(walls: 3, infill: 40, multicolor: true, piece: "buegel_l")
   or made by print(process: "SLS", walls: 3, infill: 40), material "PA12"
-  param length = 138 mm in 115..140 mm "Länge des Bügels"
+  param length = 128 mm in 110..140 mm "Länge des Bügels"
   param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Schrift"
   let heel = 4.8 mm - 0.25 mm
 

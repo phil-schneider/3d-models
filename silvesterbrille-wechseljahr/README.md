@@ -5,8 +5,9 @@ lässt. Die Zahl ist eine eigene Platte, gleitet auf zwei Schwalbenschwanz-Schie
 mit einer Federzunge ein. Zum Wechseln nach oben herausziehen. Jahreszahlen, Bügel und Stifte sind bei allen drei
 Versionen gleich, für ein neues Jahr wird nur eine neue Platte gedruckt.
 
-> **Stand v2: noch nicht gedruckt.** Klick, Steckstifte und Passung sind nur am Modell geprüft, die Bambu-Dateien wurden noch
-> nicht in Bambu Studio geslict.
+> **Stand v3: noch nicht gedruckt.** Eine Bier-Brille aus der Fassung davor wurde gedruckt und aufgesetzt, daraus
+> stammen Nasenauflage und kürzere Bügel. Sitz und Passung von v3 sind nur am Modell geprüft, die Bambu-Dateien wurden
+> hier noch nicht in Bambu Studio geslict.
 
 | Sekt | Bier | Aperol/Spritz |
 |---|---|---|
@@ -18,7 +19,8 @@ Versionen gleich, für ein neues Jahr wird nur eine neue Platte gedruckt.
 |---|---|
 | Breite, Sternspitze zu Sternspitze | 169,2 mm |
 | Abstand der Scharniere (Mitte zu Mitte) | 144 mm, einstellbar |
-| Bügellänge | ca. 145,5 mm |
+| Bügellänge | ca. 135,5 mm |
+| Nasenauflage | zwei schräge Auflagen, 7 mm hoch, auf mittlerer Höhe 22,8 mm Weite an der Front |
 | Dicke der Front / der Jahreszahl | 3,2 mm / 3 mm |
 | Farbeinlagen | 0,8 mm tief (4 Schichten) |
 | Spiel der Schienen | 0,2 mm je Seite, einstellbar |
@@ -29,12 +31,14 @@ Versionen gleich, für ein neues Jahr wird nur eine neue Platte gedruckt.
 
 | Datei | Inhalt | Filamentwechsel (berechnet) |
 |---|---|---|
-| `bambu/silvesterbrille-bier-2027_P2S_v2.3mf` | 2 Bier-Brillen mit 2027, 6 Steckstifte (2 Ersatz) | 8 |
-| `bambu/silvesterbrille-sekt-2027_P2S_v2.3mf` | 1 Sekt-Brille mit 2027, 3 Steckstifte (1 Ersatz) | 8 |
-| `bambu/silvesterbrille-spritz-2027_P2S_v2.3mf` | 1 Aperol/Spritz-Brille mit 2027, 3 Steckstifte (1 Ersatz) | 12 |
-| `bambu/silvesterbrille-bier-2028_P2S_v2.3mf` | 2 Bier-Brillen mit 2028, 6 Steckstifte (2 Ersatz) | 8 |
-| `bambu/silvesterbrille-sekt-2028_P2S_v2.3mf` | 1 Sekt-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 8 |
-| `bambu/silvesterbrille-spritz-2028_P2S_v2.3mf` | 1 Aperol/Spritz-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 12 |
+| `bambu/silvesterbrille-bier-2027_P2S_v3.3mf` | 2 Bier-Brillen mit 2027, 6 Steckstifte (2 Ersatz) | 8 |
+| `bambu/silvesterbrille-sekt-2027_P2S_v3.3mf` | 1 Sekt-Brille mit 2027, 3 Steckstifte (1 Ersatz) | 8 |
+| `bambu/silvesterbrille-spritz-2027_P2S_v3.3mf` | 1 Aperol/Spritz-Brille mit 2027, 3 Steckstifte (1 Ersatz) | 12 |
+| `bambu/silvesterbrille-bier-2028_P2S_v3.3mf` | 2 Bier-Brillen mit 2028, 6 Steckstifte (2 Ersatz) | 8 |
+| `bambu/silvesterbrille-sekt-2028_P2S_v3.3mf` | 1 Sekt-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 8 |
+| `bambu/silvesterbrille-spritz-2028_P2S_v3.3mf` | 1 Aperol/Spritz-Brille mit 2028, 3 Steckstifte (1 Ersatz) | 12 |
+| `bambu/silvesterbrille-bier-2027-nachdruck_P2S_v3.3mf` | nur 2 Bier-Fronten, 4 Bügel und 4 Steckstifte, um gedruckte v2-Brillen umzurüsten | 8 |
+| `bambu/nasenauflage-zum-ankleben_P2S_v3.3mf` | 2 Nasenauflagen zum Ankleben, nur für gedruckte Bier-Fronten ohne Nasenauflage | 0 |
 | `bambu/jahreszahl-2028_P2S_v2.3mf` | nur 2 Jahreszahlen 2028, für vorhandene Brillen | 4 |
 | `stl/` | alle Teile, je Farbe eine Datei mit gemeinsamen Koordinaten | |
 | `cad/jahreszahl-2028.step` | Jahreszahl 2028 für andere CAD-Programme | |
@@ -72,6 +76,12 @@ weil es nur Dekoration für drinnen ist.
 Zum Lösen eines Bügels die Haken unten zusammendrücken und den Stift nach oben herausschieben. Beim Zusammenklappen
 zuerst den linken Bügel („PROST NEUJAHR“) einklappen.
 
+## Ältere Bier-Fronten nachrüsten
+
+Fronten bis v2 haben keine Nasenauflage. Entweder die Front neu drucken (Nachdruck-Datei) oder das Klebeteil verwenden:
+glatte Seite auf die Gesichtsseite der Front legen, Bogen über den Nasenbogen, rundum etwa 1 mm Abstand zum Rand. Wenig
+Sekundenkleber nur auf die glatte Fläche geben und vor dem Aufsetzen vollständig aushärten und auslüften lassen.
+
 ## Hinweise
 
 - Für Erwachsene ausgelegt, für schmale Kinderköpfe eher zu breit.
@@ -81,11 +91,13 @@ zuerst den linken Bügel („PROST NEUJAHR“) einklappen.
 
 Eigene Zeichnung, angeregt durch die
 [Silvesterbrille 2027 von FrischbierDruckt](https://makerworld.com/de/models/3894703) auf MakerWorld. Übernommen sind
-nur Hauptmasse wie Breite und Bügellänge, keine Dateien. Das Original steht unter der Standard Digital File License
+nur Masse wie Breite und Lage der Nasenauflage, keine Dateien. Das Original steht unter der Standard Digital File License
 und liegt hier nicht bei.
 
 ## Versionen
 
+- **v3** (31.12.2026): Nasenauflage an allen drei Fronten, Bügel 10 mm kürzer. Jahreszahlen und Steckstifte
+  unverändert. Neu dazu: Nachdruck-Datei und Nasenauflage zum Ankleben für vorhandene Bier-Brillen.
 - **v2** (28.12.2026): Bügel mit gedruckten Steckstiften statt Filamentstücken und Kleber, Scharniere verstärkt.
   Fronten und Bügel aus v1 haben kleinere Bohrungen und passen nicht zu den Stiften. Jahreszahlen unverändert, sie
   passen zu v1 und v2.

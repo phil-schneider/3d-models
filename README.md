@@ -13,7 +13,7 @@ mit Druckhinweisen, Zukaufteilen und Montage.
 | Feller-Blindabdeckung „Klingel links“ | Ersatz-Einsatz 60 × 60 mm für eine Feller EDIZIOdue Blindabdeckung, zweifarbig mit „Klingel“, Pfeil, Glocke, „links“ und schwarzer Doppellinie, Schraubensitz für die Original-Schnappschraube, Quelle in CadQuery | PETG | [feller-blindabdeckung-klingel](feller-blindabdeckung-klingel/) |
 | E-Ink-Ständer TRMNL 7,5" | Stehendes Gehäuse für das Seeed TRMNL 7.5" (OG) DIY Kit mit drei Tasten vorne ohne Löten, Kabel hinten oder seitlich, Schiebe- und Rastverbindungen statt Schrauben, optionaler Wandhalter, Schiene für das ESP32-Gehäuse. Version 4, gedruckt, Zusammenbau läuft | PLA | [e-ink-staender-trmnl](e-ink-staender-trmnl/) |
 | Gehäuse ESP32 D1 Mini | Kleines Klick-Gehäuse ohne Schrauben für den ESP32 D1 Mini (MH-ET LIVE MiniKit) mit Buchsenleisten, nur USB nach aussen, LED schimmert durch den Deckel. Nut unten zum Aufschieben auf den E-Ink-Ständer. Version 4, gedruckt | PLA | [esp32-d1-mini-gehaeuse](esp32-d1-mini-gehaeuse/) |
-| Silvesterbrille mit Wechseljahr | Partybrille in drei Versionen (Sekt, Bier, Aperol/Spritz), Jahreszahl ohne Werkzeug austauschbar und für alle Versionen gleich, 2027 und 2028 fertig vorbereitet, Bügel mit gedruckten Steckstiften. Version 2, noch nicht gedruckt | PLA | [silvesterbrille-wechseljahr](silvesterbrille-wechseljahr/) |
+| Silvesterbrille mit Wechseljahr | Partybrille in drei Versionen (Sekt, Bier, Aperol/Spritz), Jahreszahl ohne Werkzeug austauschbar und für alle Versionen gleich, 2027 und 2028 fertig vorbereitet, Nasenauflage und Bügel mit gedruckten Steckstiften. Version 3, noch nicht gedruckt | PLA | [silvesterbrille-wechseljahr](silvesterbrille-wechseljahr/) |
 
 ## Allgemeine Konstruktionsregeln
 
