@@ -4,7 +4,7 @@ part "Jahreszahl 2027" {
   color "#1b1b1d"
   made by print(walls: 3, infill: 25, multicolor: true, piece: "jahr_2027")
   or made by print(process: "SLS", walls: 3, infill: 25), material "PA12"
-  param plate = 3 mm in 2.4..4 mm "Dicke der Jahreszahl"
+  param plate = 2 mm in 1.6..4 mm "Dicke der Jahreszahl"
   param inlay = 0.8 mm in 0.4..1.2 mm "Tiefe der Farbeinlage"
 
   // Schwarze Platte rund um die Ziffern, mit Leiste unten
